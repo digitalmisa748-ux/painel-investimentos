@@ -1,0 +1,103 @@
+{
+ "data": "2026-12-27",
+ "acoes": {
+  "PETR4": {
+   "pl": 4.81,
+   "pvp": 1.27,
+   "roe": 26.5,
+   "dy": 11.16,
+   "lucro_tri": 21.5,
+   "favor": "Produção recorde e lucro do 3º trimestre 21,5% maior que um ano antes. Preço baixo em relação ao lucro de 2025.",
+   "contra": "Depende do petróleo e de decisões do governo, que controla a empresa. Caiu bastante desde a máxima de outubro e o lucro recuou 24,2% frente ao 2º trimestre.",
+   "observar": "Preço do petróleo Brent, política de dividendos e troca de comando no governo."
+  },
+  "ABEV3": {
+   "pl": 15.1,
+   "pvp": 2.72,
+   "roe": 18.0,
+   "dy": 3.14,
+   "lucro_tri": -10.2,
+   "favor": "Mais caixa do que dívida. Sem efeitos extraordinários, o lucro do 3º trimestre subiu 14,3%.",
+   "contra": "Cresce devagar: em dez anos o preço da ação caiu e o ganho veio dos dividendos. O lucro contábil do trimestre caiu 10,2%.",
+   "observar": "Volume de cerveja vendido, custos e a recompra de ações."
+  },
+  "ITUB4": {
+   "pl": 9.69,
+   "pvp": 2.06,
+   "roe": 21.3,
+   "dy": 1.95,
+   "lucro_tri": 6.2,
+   "favor": "Lucro recorde no 3º trimestre, retorno de 23,6% sobre o patrimônio e calotes em 2%, abaixo dos concorrentes.",
+   "contra": "Está perto da mínima do ano e em tendência de baixa. O lucro vem crescendo mais devagar.",
+   "observar": "Inadimplência, provisões para calotes e juros."
+  },
+  "WEGE3": {
+   "pl": 30.99,
+   "pvp": 11.32,
+   "roe": 36.5,
+   "dy": 0.7,
+   "lucro_tri": 0.9,
+   "favor": "Muito rentável, sem dívida líquida e com 62,5% da receita vinda de fora do Brasil.",
+   "contra": "É a mais cara da lista em relação ao lucro, e o lucro quase não cresceu no 3º trimestre (0,9%).",
+   "observar": "Margens, tarifas dos Estados Unidos e dólar."
+  },
+  "VALE3": {
+   "pl": 17.01,
+   "pvp": 1.06,
+   "roe": 6.3,
+   "dy": 3.19,
+   "lucro_tri": -53.0,
+   "favor": "Negociada perto do valor patrimonial. O resultado de cobre e metais básicos cresce.",
+   "contra": "Lucro do 3º trimestre 53% menor, com minério mais barato e frete mais caro. Está quase na mínima do ano.",
+   "observar": "Preço do minério de ferro e demanda da China."
+  },
+  "BBAS3": {
+   "pl": 6.02,
+   "pvp": 0.52,
+   "roe": 8.7,
+   "dy": 3.28,
+   "lucro_tri": -66.5,
+   "favor": "Vale cerca de metade do patrimônio na bolsa. Pode se recuperar se os calotes diminuírem.",
+   "contra": "Lucro do 3º trimestre caiu 66,5%, calotes em 6,1% e fatia do lucro paga em dividendos reduzida. Barata pode continuar barata.",
+   "observar": "Inadimplência do agronegócio, novas provisões e mudança no comando do banco."
+  }
+ },
+ "fiis": {
+  "MXRF11": {
+   "investe": "Títulos de crédito imobiliário",
+   "cotistas": 1636540,
+   "indicacoes": 3,
+   "renda": 12.31
+  },
+  "XPML11": {
+   "investe": "Shoppings",
+   "cotistas": 795552,
+   "indicacoes": 4,
+   "renda": null
+  },
+  "HGLG11": {
+   "investe": "Galpões logísticos",
+   "cotistas": 631025,
+   "indicacoes": null,
+   "renda": 7.97
+  },
+  "KNCR11": {
+   "investe": "Títulos de crédito imobiliário",
+   "cotistas": 603529,
+   "indicacoes": 7,
+   "renda": 13.7
+  },
+  "GARE11": {
+   "investe": "Misto",
+   "cotistas": 572723,
+   "indicacoes": 3,
+   "renda": null
+  },
+  "BTLG11": {
+   "investe": "Galpões logísticos",
+   "cotistas": 552780,
+   "indicacoes": 4,
+   "renda": 8.89
+  }
+ }
+}

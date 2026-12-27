@@ -44,12 +44,49 @@ def historico(simbolo):
     r = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(simbolo)}?{q}")["chart"]["result"][0]
     fuso = timezone(timedelta(seconds=r["meta"].get("gmtoffset", 0)))
     fech = r["indicators"]["quote"][0]["close"]
-    aj = (r["indicators"].get("adjclose") or [{"adjclose": fech}])[0]["adjclose"]
     dias = {}
-    for t, c, a in zip(r["timestamp"], fech, aj):
-        if c is not None and a is not None:
-            dias[datetime.fromtimestamp(t, fuso).date()] = (c, a)
-    return [(d, *v) for d, v in sorted(dias.items())]
+    for t, c in zip(r["timestamp"], fech):
+        if c:
+            dias[datetime.fromtimestamp(t, fuso).date()] = c
+    prov = {}
+    for x in (r.get("events") or {}).get("dividends", {}).values():
+        d = datetime.fromtimestamp(x["date"], fuso).date()
+        prov[d] = prov.get(d, 0) + x["amount"]
+    return ajustar(corrigir(sorted(dias.items()), simbolo), prov, simbolo)
+
+
+def corrigir(h, nome=""):
+    """Conserta dias com o preço fora de escala (a fonte às vezes divide por 100) e descarta outros absurdos."""
+    bons = []
+    for i, (d, c) in enumerate(h):
+        viz = sorted(x[1] for x in h[max(0, i - 15):i + 16])
+        meio = viz[len(viz) // 2]
+        if not 1 / 3 < c / meio < 3:
+            novo = next((c * f for f in (100, 0.01) if 0.7 < c * f / meio < 1.4), None)
+            print(f"CORRIGIDO {nome} {d}: {c} -> {novo or 'descartado'}")
+            if novo is None:
+                continue
+            c = novo
+        bons.append((d, c))
+    return bons
+
+
+def ajustar(h, prov, nome=""):
+    """Acrescenta o preço ajustado por proventos, para o retorno incluir dividendos reinvestidos."""
+    fator, saida, datas = 1.0, [], sorted(prov, reverse=True)
+    for i in range(len(h) - 1, -1, -1):
+        d, c = h[i]
+        # proventos com data ex depois deste pregão reduzem o preço ajustado dele
+        while datas and datas[0] > d:
+            v = prov[datas.pop(0)]
+            if i == len(h) - 1:
+                continue
+            if v / c < 0.25:
+                fator *= 1 - v / c
+            else:
+                print(f"IGNORADO provento de {v} em {nome}, preço {c}")
+        saida.append((d, c, c * fator))
+    return saida[::-1]
 
 
 def anos_antes(d, n):

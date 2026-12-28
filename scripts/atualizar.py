@@ -8,6 +8,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ARQ = Path(__file__).resolve().parent.parent / "data" / "dados.json"
+INTRA = ARQ.with_name("intradia.json")
 BRT = timezone(timedelta(hours=-3))
 
 ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
@@ -87,6 +88,25 @@ def ajustar(h, prov, nome=""):
                 print(f"IGNORADO provento de {v} em {nome}, preço {c}")
         saida.append((d, c, c * fator))
     return saida[::-1]
+
+
+def intradia(simbolo, h):
+    """Preço a cada 5 minutos no último dia negociado e a cada 30 minutos nos últimos 5 dias."""
+    q = urllib.parse.urlencode({"range": "5d", "interval": "5m"})
+    r = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(simbolo)}?{q}")["chart"]["result"][0]
+    pts = [(datetime.fromtimestamp(t, BRT), c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
+    pts = corrigir(pts, simbolo + " intradia")
+    dia = pts[-1][0].date()
+    hoje = [x for x in pts if x[0].date() == dia]
+    if simbolo.endswith(".SA") or simbolo == "^BVSP":  # fechamento oficial do pregão anterior
+        ant = next((x[1] for x in reversed(h) if x[0] < dia), None)
+    else:  # negocia 24 horas: último preço antes da meia-noite
+        ant = next((x[1] for x in reversed(pts) if x[0].date() < dia), None)
+    blocos = {}
+    for t, c in pts:
+        blocos[(t.date(), t.hour, t.minute // 30)] = (t, c)
+    fmt = lambda xs: [[t.strftime("%Y-%m-%dT%H:%M"), round(c, 4)] for t, c in xs]
+    return {"anterior": round(ant, 4) if ant else None, "hoje": fmt(hoje), "d5": fmt(blocos.values())}
 
 
 def anos_antes(d, n):
@@ -169,6 +189,7 @@ def cdi():
 def main():
     dados = json.loads(ARQ.read_text("utf-8")) if ARQ.exists() else {}
     ativos, mercado = dados.setdefault("ativos", {}), dados.setdefault("mercado", {})
+    intra = json.loads(INTRA.read_text("utf-8")) if INTRA.exists() else {}
     falhas = []
 
     def tentar(nome, fn):
@@ -179,8 +200,10 @@ def main():
             print(f"FALHOU {nome}: {e}", file=sys.stderr)
 
     def ativo(cod, nome, tipo, simb):
-        ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(historico(simb))}
-        time.sleep(0.5)
+        ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h := historico(simb))}
+        time.sleep(0.3)
+        tentar(f"{nome} (gráfico do dia)", lambda: intra.__setitem__(cod, intradia(simb, h)))
+        time.sleep(0.3)
 
     def simples(chave, codigo):
         x = sgs(codigo)[-1]
@@ -192,12 +215,13 @@ def main():
     tentar("IPCA", lambda: simples("ipca", 13522))
     tentar("CDI", lambda: mercado.__setitem__("cdi", cdi()))
 
-    total = len(ATIVOS) + 3
-    if len(falhas) == total:
+    total = 2 * len(ATIVOS) + 3
+    if len(falhas) >= len(ATIVOS) + 3 and not any("(" in f for f in falhas):
         sys.exit("Nenhuma fonte respondeu; dados anteriores mantidos.")
     dados["atualizado_em"] = datetime.now(BRT).isoformat(timespec="minutes")
     dados["falhas"] = falhas
     ARQ.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    INTRA.write_text(json.dumps(intra, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"{total - len(falhas)} de {total} itens atualizados.")
 
 

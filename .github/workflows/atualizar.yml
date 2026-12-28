@@ -3,6 +3,7 @@ name: Atualizar painel
 on:
   schedule:
     - cron: "17 22 * * *" # todo dia às 19h17 de Brasília, depois do fechamento da bolsa
+    - cron: "23 13-21 * * 1-5" # de hora em hora no pregão, das 10h23 às 18h23 de Brasília
   workflow_dispatch:
   push:
     branches: [main]
@@ -34,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/dados.json
+          git add data/dados.json data/intradia.json
           git diff --cached --quiet || { git commit -m "Atualiza números do painel" && git pull --rebase && git push; }
       - name: Montar o site
         run: mkdir _site && cp -r index.html data _site/

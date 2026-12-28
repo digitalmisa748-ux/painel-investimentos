@@ -1,6 +1,6 @@
 # Painel de investimentos
 
-Painel pessoal de ações, fundos imobiliários e cripto. Atualiza sozinho todo dia às 19h17 (horário de Brasília).
+Painel pessoal de ações, fundos imobiliários e cripto. Atualiza sozinho de hora em hora durante o pregão e todo dia às 19h17 (horário de Brasília). O GitHub pode atrasar essas execuções.
 
 ## Ligar pela primeira vez
 
@@ -13,6 +13,7 @@ O endereço do painel aparece em **Settings > Pages** quando a primeira execuç�
 
 - `scripts/atualizar.py` busca preços no Yahoo Finance e Selic, IPCA e CDI no Banco Central.
 - `data/dados.json` guarda os números de cada atualização.
+- `data/intradia.json` guarda o movimento do último dia (a cada 5 minutos) e dos últimos 5 dias (a cada 30 minutos).
 - `data/analise.json` guarda os indicadores de balanço e os textos de análise, que não mudam todo dia.
 - Para acompanhar outro ativo, acrescente uma linha em `ATIVOS`, no script. Ações e fundos também precisam de uma entrada em `data/analise.json` para aparecer nas tabelas.
 

@@ -45,10 +45,12 @@ def historico(simbolo, extra=()):
     r = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(simbolo)}?{q}")["chart"]["result"][0]
     fuso = timezone(timedelta(seconds=r["meta"].get("gmtoffset", 0)))
     fech = r["indicators"]["quote"][0]["close"]
-    dias = {}
-    for t, c in zip(r["timestamp"], fech):
+    qtd = r["indicators"]["quote"][0].get("volume") or [None] * len(fech)
+    dias, neg = {}, {}
+    for t, c, v in zip(r["timestamp"], fech, qtd):
         if c:
             dias[datetime.fromtimestamp(t, fuso).date()] = c
+            neg[datetime.fromtimestamp(t, fuso).date()] = v
     # de madrugada a série diária ainda não traz o último pregão: completa com a de 5 minutos
     for t, c in extra:
         if not dias or t.date() > max(dias):
@@ -58,7 +60,22 @@ def historico(simbolo, extra=()):
     for x in (r.get("events") or {}).get("dividends", {}).values():
         d = datetime.fromtimestamp(x["date"], fuso).date()
         prov[d] = prov.get(d, 0) + x["amount"]
-    return ajustar(corrigir(sorted(dias.items()), simbolo), prov, simbolo)
+    h = ajustar(corrigir(sorted(dias.items()), simbolo), prov, simbolo)
+    return h, volume(h, neg, simbolo)
+
+
+def volume(h, neg, simbolo):
+    """Dinheiro negociado no último dia completo, comparado com a mediana dos 21 dias anteriores."""
+    if not (simbolo.endswith(".SA") or simbolo.endswith("-USD")):
+        return None
+    agora = datetime.now(BRT)
+    limite = agora.date() if da_b3(simbolo) and agora.hour >= 18 else agora.date() - timedelta(days=1)
+    # na B3 a fonte dá a quantidade de papéis; em cripto, já dá o valor em dólar
+    v = [(d, neg[d] * (c if da_b3(simbolo) else 1)) for d, c, _ in h if neg.get(d) and d <= limite]
+    if len(v) < 22:
+        return None
+    normal = sorted(x[1] for x in v[-22:-1])[10]
+    return {"data": v[-1][0].isoformat(), "valor": round(v[-1][1]), "normal": round(normal)}
 
 
 def corrigir(h, nome=""):
@@ -216,8 +233,8 @@ def main():
         pts = []
         tentar(f"{nome} (gráfico do dia)", lambda: pts.extend(pontos(simb)))
         time.sleep(0.3)
-        h = historico(simb, pts if da_b3(simb) else ())
-        ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h)}
+        h, vol = historico(simb, pts if da_b3(simb) else ())
+        ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h), "volume": vol}
         if pts:
             intra[cod] = intradia(simb, h, pts)
         time.sleep(0.3)

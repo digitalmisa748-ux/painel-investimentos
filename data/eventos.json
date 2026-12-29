@@ -1,0 +1,266 @@
+{
+ "PETR4": [
+  {
+   "data": "2026-03-02",
+   "tipo": "Petróleo",
+   "motivo": "A guerra no Irã começou em 28/02 e fechou o Estreito de Ormuz, por onde passa cerca de um quinto do petróleo do mundo. O barril disparou.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/petroleo-intradia-17-4-26-lils/"
+  },
+  {
+   "data": "2026-04-08",
+   "tipo": "Petróleo",
+   "motivo": "Estados Unidos e Irã combinaram uma trégua de duas semanas, e o barril caiu para menos de US$ 100.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=3284289"
+  },
+  {
+   "data": "2026-04-17",
+   "tipo": "Petróleo",
+   "motivo": "O Irã anunciou a reabertura do Estreito de Ormuz. O petróleo caiu cerca de 9% no dia.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/mercados/ibovespa-cai-com-recuo-de-49-da-petrobras-apos-reabertura-do-estreito-de-ormuz/"
+  },
+  {
+   "data": "2026-06-15",
+   "tipo": "Petróleo",
+   "motivo": "Acordo entre Estados Unidos e Irã para encerrar a guerra. O petróleo foi ao menor preço em três meses.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/mercados/ibovespa-fecha-em-queda-sob-pressao-da-petrobras-apos-acordo-entre-eua-e-ira/"
+  },
+  {
+   "data": "2026-08-24",
+   "tipo": "Dividendo",
+   "motivo": "Parte da queda é só desconto: a ação passou a ser negociada sem o direito a R$ 1,35 de proventos, cerca de 3% do preço. Não achei fonte que explique o restante.",
+   "fonte": "A Revista",
+   "link": "https://arevista.com.br/acoes/petrobras-petr4-tem-r-135-em-dividendos-acao-cai-com-petroleo/"
+  },
+  {
+   "data": "2026-10-05",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno. Flávio Bolsonaro terminou à frente de Lula, e o mercado apostou em mudança nas contas públicas e em juros menores.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/ibovespa-5-10-26-apsa/"
+  },
+  {
+   "data": "2026-10-26",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois da reeleição de Lula. A aposta feita no 1º turno foi desmontada de uma vez, e a B3 chegou a parar as negociações.",
+   "fonte": "TradeMap",
+   "link": "https://trademap.com.br/noticias/news-8516914"
+  },
+  {
+   "data": "2026-11-04",
+   "tipo": "Petróleo",
+   "motivo": "Terceiro dia seguido de queda do petróleo, com avanço das negociações de paz no Oriente Médio. As outras petroleiras caíram junto.",
+   "fonte": "TradeMap",
+   "link": "https://trademap.com.br/noticias/news-8558101"
+  }
+ ],
+ "VALE3": [
+  {
+   "data": "2026-02-03",
+   "tipo": "Estrangeiros",
+   "motivo": "Entrada de dinheiro de fora na bolsa, somada ao Itaú BBA, que passou a estimar um preço maior para a ação. O minério caiu nesse dia, e ela subiu mesmo assim.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/mercados/ibovespa-fecha-em-alta-com-fluxo-estrangeiro-e-disparada-de-quase-5-da-vale/?outputType=amp"
+  },
+  {
+   "data": "2026-04-29",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 1º trimestre subiu 36%, mas os custos vieram acima do esperado.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=3310648"
+  },
+  {
+   "data": "2026-07-08",
+   "tipo": "Recomendação",
+   "motivo": "O Morgan Stanley deixou de recomendar a compra, prevendo sobra de minério no mundo. Também havia disputa no conselho da empresa.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=3403920"
+  },
+  {
+   "data": "2026-11-16",
+   "tipo": "Minério",
+   "motivo": "O minério foi ao menor preço em 16 meses, depois de dados fracos da economia da China.",
+   "fonte": "BP Money",
+   "link": null
+  },
+  {
+   "data": "2026-11-24",
+   "tipo": "Minério",
+   "motivo": "Minério fraco, preocupação com a China e venda de ações por estrangeiros.",
+   "fonte": "Traders Union",
+   "link": null
+  },
+  {
+   "data": "2026-12-14",
+   "tipo": "Minério",
+   "motivo": "O minério foi ao menor preço desde novembro de 2022, com pouca procura e siderúrgicas paradas para manutenção.",
+   "fonte": "Melhor Investimento",
+   "link": null
+  }
+ ],
+ "ITUB4": [
+  {
+   "data": "2026-09-02",
+   "tipo": "Política",
+   "motivo": "Pesquisas mostraram disputa apertada para presidente, e a bolsa teve a maior alta desde março.",
+   "fonte": "Itaú (Valor PRO)",
+   "link": "https://itau.com.br/investimentos/noticias/ibovespa-hoje-0209"
+  },
+  {
+   "data": "2026-09-30",
+   "tipo": "Política",
+   "motivo": "Inflação mais fraca nos Estados Unidos e pesquisa com Flávio Bolsonaro à frente no 2º turno. Os grandes bancos puxaram a alta.",
+   "fonte": "Seu Dinheiro",
+   "link": "https://www.seudinheiro.com/2026/bolsa-dolar/o-vento-a-favor-que-fez-o-ibovespa-decolar-4-mil-pontos-inverter-o-sinal-e-fechar-setembro-no-azul-ccgg/"
+  },
+  {
+   "data": "2026-10-05",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno. Flávio Bolsonaro terminou à frente de Lula, e o mercado apostou em mudança nas contas públicas e em juros menores.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/ibovespa-5-10-26-apsa/"
+  },
+  {
+   "data": "2026-10-26",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois da reeleição de Lula. A aposta feita no 1º turno foi desmontada de uma vez, e a B3 chegou a parar as negociações.",
+   "fonte": "TradeMap",
+   "link": "https://trademap.com.br/noticias/news-8516914"
+  },
+  {
+   "data": "2026-11-26",
+   "tipo": "Política",
+   "motivo": "Notícias de que Luiz Carlos Trabuco iria para o Ministério da Fazenda. A prévia da inflação também veio menor que o esperado.",
+   "fonte": "Monitor do Mercado",
+   "link": "https://monitordomercado.com.br/noticias/438497-ibovespa-bolsa-dispara-6-com-rumores-de-trabuco-na-fazenda-e-inflacao-abaixo-do-esperado/"
+  }
+ ],
+ "BBAS3": [
+  {
+   "data": "2026-09-02",
+   "tipo": "Política",
+   "motivo": "Pesquisas mostraram disputa apertada para presidente. Como o governo controla o banco, a chance de troca de governo mexe mais com ele.",
+   "fonte": "Money Times",
+   "link": "https://moneytimes.com.br/banco-do-brasil-bbsa3-trade-eleitoral-contamina-e-acao-salta-ate-7-com-gringos-enchendo-o-carrinho-rnda/"
+  },
+  {
+   "data": "2026-10-05",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno. Flávio Bolsonaro terminou à frente de Lula, e o mercado apostou em mudança nas contas públicas e em juros menores.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/ibovespa-5-10-26-apsa/"
+  },
+  {
+   "data": "2026-10-06",
+   "tipo": "Recomendação",
+   "motivo": "Depois da alta de 11% da véspera, investidores venderam para garantir o ganho, e analistas pioraram a recomendação.",
+   "fonte": "Suno",
+   "link": "https://www.suno.com.br/noticias/?p=666537"
+  },
+  {
+   "data": "2026-10-26",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois da reeleição de Lula. A aposta feita no 1º turno foi desmontada de uma vez, e a B3 chegou a parar as negociações.",
+   "fonte": "TradeMap",
+   "link": "https://trademap.com.br/noticias/news-8516914"
+  },
+  {
+   "data": "2026-11-12",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 3º trimestre caiu 66,5%, com calotes no agronegócio. O banco também cortou a previsão de lucro e os dividendos do ano.",
+   "fonte": "Monitor do Mercado",
+   "link": "https://monitordomercado.com.br/noticias/435891-lucro-do-bb-despenca-66-5-com-calotes-no-agro-e-banco-corta-dividendos/"
+  },
+  {
+   "data": "2026-11-26",
+   "tipo": "Política",
+   "motivo": "Notícias de que Luiz Carlos Trabuco iria para o Ministério da Fazenda. A prévia da inflação também veio menor que o esperado.",
+   "fonte": "Monitor do Mercado",
+   "link": "https://monitordomercado.com.br/noticias/438497-ibovespa-bolsa-dispara-6-com-rumores-de-trabuco-na-fazenda-e-inflacao-abaixo-do-esperado/"
+  },
+  {
+   "data": "2026-12-08",
+   "tipo": "Gestão",
+   "motivo": "Notícia de que Rossano Maranhão, que já presidiu o banco, voltaria ao comando.",
+   "fonte": "Investidor10",
+   "link": "https://investidor10.com.br/noticias/acoes-do-bb-bbas3-disparam-com-ex-presidente-do-safra-cotado-para-o-comando-124360/"
+  }
+ ],
+ "WEGE3": [
+  {
+   "data": "2026-04-29",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 1º trimestre caiu 5,7% e ficou abaixo do esperado, com menos projetos de energia solar no Brasil e dólar mais barato.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/mercados/weg-mostra-desaceleracao-no-1t-e-wege3-cai-forte-com-mercado-vendo-acao-como-cara/"
+  },
+  {
+   "data": "2026-07-22",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 2º trimestre caiu 2,1%, mas a sobra em cada venda (margem) foi melhor que o esperado.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=3420151"
+  },
+  {
+   "data": "2026-10-21",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 3º trimestre subiu 0,9%, abaixo do esperado. Cobre mais caro e tarifas dos Estados Unidos reduziram a margem.",
+   "fonte": "BP Money",
+   "link": "https://bpmoney.com.br/mercado/acoes/weg-wege3-margens-decepcionam-acoes-caem-7-apos-3t26/"
+  },
+  {
+   "data": "2026-11-09",
+   "tipo": "Sem motivo",
+   "motivo": "Procurei e não encontrei uma fonte que explique essa alta.",
+   "fonte": null,
+   "link": null
+  }
+ ],
+ "ABEV3": [
+  {
+   "data": "2026-02-12",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 4º trimestre de 2025 caiu 9,9%, mas o resultado veio um pouco acima do esperado, junto com anúncio de proventos.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/mercados/ambev-abev3-sobe-4-apos-resultados-do-4o-trimestre-o-que-animou-o-mercado/amp/"
+  },
+  {
+   "data": "2026-05-05",
+   "tipo": "Balanço",
+   "motivo": "A venda de cerveja no Brasil surpreendeu no 1º trimestre. Foi a segunda maior alta da história da ação.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/mercados/ambev-abev3-salto-historico-apos-1o-tri-indica-virada-por-que-analistas-seguem-cautelosos/"
+  },
+  {
+   "data": "2026-10-05",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno. Flávio Bolsonaro terminou à frente de Lula, e o mercado apostou em mudança nas contas públicas e em juros menores.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/ibovespa-5-10-26-apsa/"
+  },
+  {
+   "data": "2026-10-26",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois da reeleição de Lula. A aposta feita no 1º turno foi desmontada de uma vez, e a B3 chegou a parar as negociações.",
+   "fonte": "TradeMap",
+   "link": "https://trademap.com.br/noticias/news-8516914"
+  },
+  {
+   "data": "2026-10-29",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 3º trimestre passou do esperado, mas a venda de cerveja no Brasil cresceu só 0,5%.",
+   "fonte": "BP Money",
+   "link": "https://bpmoney.com.br/?p=432274"
+  },
+  {
+   "data": "2026-11-26",
+   "tipo": "Política",
+   "motivo": "Notícias de que Luiz Carlos Trabuco iria para o Ministério da Fazenda. A prévia da inflação também veio menor que o esperado.",
+   "fonte": "Monitor do Mercado",
+   "link": "https://monitordomercado.com.br/noticias/438497-ibovespa-bolsa-dispara-6-com-rumores-de-trabuco-na-fazenda-e-inflacao-abaixo-do-esperado/"
+  }
+ ]
+}

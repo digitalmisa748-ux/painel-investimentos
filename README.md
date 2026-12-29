@@ -14,6 +14,7 @@ O endereço do painel aparece em **Settings > Pages** quando a primeira execuç�
 - `scripts/atualizar.py` busca preços no Yahoo Finance e Selic, IPCA e CDI no Banco Central.
 - `data/dados.json` guarda os números de cada atualização.
 - `data/intradia.json` guarda o movimento do último dia (a cada 5 minutos) e dos últimos 5 dias (a cada 30 minutos).
+- `data/eventos.json` guarda os grandes movimentos do ano de cada ação, com motivo e fonte. O painel calcula a variação e marca os dias no gráfico de 12 meses.
 - `data/analise.json` guarda os indicadores de balanço e os textos de análise, que não mudam todo dia.
 - Para acompanhar outro ativo, acrescente uma linha em `ATIVOS`, no script. Ações e fundos também precisam de uma entrada em `data/analise.json` para aparecer nas tabelas.
 

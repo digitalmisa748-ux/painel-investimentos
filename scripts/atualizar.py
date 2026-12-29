@@ -37,7 +37,7 @@ def baixar(url, tentativas=3):
     raise RuntimeError(f"{url.split('?')[0]}: {erro}")
 
 
-def historico(simbolo):
+def historico(simbolo, extra=()):
     """Lista de (data, fechamento, fechamento ajustado por proventos), do mais antigo ao mais novo."""
     fim = int(time.time())
     ini = fim - int(5.1 * 365.25 * 86400)
@@ -49,6 +49,11 @@ def historico(simbolo):
     for t, c in zip(r["timestamp"], fech):
         if c:
             dias[datetime.fromtimestamp(t, fuso).date()] = c
+    # de madrugada a série diária ainda não traz o último pregão: completa com a de 5 minutos
+    for t, c in extra:
+        if not dias or t.date() > max(dias):
+            novo = t.date()
+            dias[novo] = [x[1] for x in extra if x[0].date() == novo][-1]
     prov = {}
     for x in (r.get("events") or {}).get("dividends", {}).values():
         d = datetime.fromtimestamp(x["date"], fuso).date()
@@ -90,15 +95,23 @@ def ajustar(h, prov, nome=""):
     return saida[::-1]
 
 
-def intradia(simbolo, h):
-    """Preço a cada 5 minutos no último dia negociado e a cada 30 minutos nos últimos 5 dias."""
+def pontos(simbolo):
+    """Preços a cada 5 minutos dos últimos 5 dias, no horário de Brasília."""
     q = urllib.parse.urlencode({"range": "5d", "interval": "5m"})
     r = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(simbolo)}?{q}")["chart"]["result"][0]
     pts = [(datetime.fromtimestamp(t, BRT), c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
-    pts = corrigir(pts, simbolo + " intradia")
+    return corrigir(pts, simbolo + " intradia")
+
+
+def da_b3(simbolo):
+    return simbolo.endswith(".SA") or simbolo == "^BVSP"
+
+
+def intradia(simbolo, h, pts):
+    """Preço a cada 5 minutos no último dia negociado e a cada 30 minutos nos últimos 5 dias."""
     dia = pts[-1][0].date()
     hoje = [x for x in pts if x[0].date() == dia]
-    if simbolo.endswith(".SA") or simbolo == "^BVSP":  # fechamento oficial do pregão anterior
+    if da_b3(simbolo):  # fechamento oficial do pregão anterior
         ant = next((x[1] for x in reversed(h) if x[0] < dia), None)
     else:  # negocia 24 horas: último preço antes da meia-noite
         ant = next((x[1] for x in reversed(pts) if x[0].date() < dia), None)
@@ -200,9 +213,13 @@ def main():
             print(f"FALHOU {nome}: {e}", file=sys.stderr)
 
     def ativo(cod, nome, tipo, simb):
-        ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h := historico(simb))}
+        pts = []
+        tentar(f"{nome} (gráfico do dia)", lambda: pts.extend(pontos(simb)))
         time.sleep(0.3)
-        tentar(f"{nome} (gráfico do dia)", lambda: intra.__setitem__(cod, intradia(simb, h)))
+        h = historico(simb, pts if da_b3(simb) else ())
+        ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h)}
+        if pts:
+            intra[cod] = intradia(simb, h, pts)
         time.sleep(0.3)
 
     def simples(chave, codigo):
@@ -216,7 +233,7 @@ def main():
     tentar("CDI", lambda: mercado.__setitem__("cdi", cdi()))
 
     total = 2 * len(ATIVOS) + 3
-    if len(falhas) >= len(ATIVOS) + 3 and not any("(" in f for f in falhas):
+    if len(falhas) == total:
         sys.exit("Nenhuma fonte respondeu; dados anteriores mantidos.")
     dados["atualizado_em"] = datetime.now(BRT).isoformat(timespec="minutes")
     dados["falhas"] = falhas

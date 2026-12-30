@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   painel:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.publicar.outputs.page_url }}

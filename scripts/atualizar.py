@@ -9,6 +9,7 @@ from pathlib import Path
 
 ARQ = Path(__file__).resolve().parent.parent / "data" / "dados.json"
 INTRA = ARQ.with_name("intradia.json")
+HIST = ARQ.with_name("historico.json")
 BRT = timezone(timedelta(hours=-3))
 
 ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
@@ -186,6 +187,17 @@ def resumir(h):
     }
 
 
+def longo(h):
+    """Cinco anos dia a dia, em formato curto: início, dias desde o início, preços e fator de proventos."""
+    d0, fatores = h[0][0], []
+    for i, (_, c, aj) in enumerate(h):
+        f = round(aj / c, 6)
+        if not fatores or fatores[-1][1] != f:
+            fatores.append([i, f])  # vale deste pregão até o próximo item da lista
+    return {"ini": d0.isoformat(), "dias": [(x[0] - d0).days for x in h],
+            "precos": [round(x[1], 4 if x[1] < 10 else 2) for x in h], "fatores": fatores}
+
+
 def sgs(codigo, ini=None):
     base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
     if ini is None:
@@ -199,10 +211,10 @@ def iso(br):
     return datetime.strptime(br, "%d/%m/%Y").date()
 
 
-def cdi():
+def cdi(hist):
     """Rendimento acumulado do CDI (100%), a régua da renda fixa e das caixinhas."""
     hoje = datetime.now(BRT).date()
-    linhas = [(iso(x["data"]), float(x["valor"])) for x in sgs(12, anos_antes(hoje, 5) - timedelta(days=7))]
+    linhas = [(iso(x["data"]), float(x["valor"])) for x in sgs(12, anos_antes(hoje, 5) - timedelta(days=45))]
     fim = linhas[-1][0]
 
     def acum(desde):
@@ -212,6 +224,12 @@ def cdi():
                 f *= 1 + v / 100
         return round((f - 1) * 100, 2)
 
+    ac, indice = 1.0, []
+    for d, v in linhas:
+        ac *= 1 + v / 100
+        indice.append((d, ac))
+    hist["CDI"] = {"ini": linhas[0][0].isoformat(), "dias": [(d - linhas[0][0]).days for d, _ in indice],
+                   "precos": [round(x, 5) for _, x in indice], "fatores": [[0, 1]]}
     return {"data": fim.isoformat(), "ano": acum(fim.replace(month=1, day=1) - timedelta(days=1)),
             **{k: acum(anos_antes(fim, n)) for k, n in ANOS.items()}}
 
@@ -220,6 +238,7 @@ def main():
     dados = json.loads(ARQ.read_text("utf-8")) if ARQ.exists() else {}
     ativos, mercado = dados.setdefault("ativos", {}), dados.setdefault("mercado", {})
     intra = json.loads(INTRA.read_text("utf-8")) if INTRA.exists() else {}
+    hist = json.loads(HIST.read_text("utf-8")) if HIST.exists() else {}
     falhas = []
 
     def tentar(nome, fn):
@@ -235,6 +254,7 @@ def main():
         time.sleep(0.3)
         h, vol = historico(simb, pts if da_b3(simb) else ())
         ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h), "volume": vol}
+        hist[cod] = longo(h)
         if pts:
             intra[cod] = intradia(simb, h, pts)
         time.sleep(0.3)
@@ -247,7 +267,7 @@ def main():
         tentar(a[0], lambda a=a: ativo(*a))
     tentar("Selic", lambda: simples("selic", 432))
     tentar("IPCA", lambda: simples("ipca", 13522))
-    tentar("CDI", lambda: mercado.__setitem__("cdi", cdi()))
+    tentar("CDI", lambda: mercado.__setitem__("cdi", cdi(hist)))
 
     total = 2 * len(ATIVOS) + 3
     if len(falhas) == total:
@@ -256,6 +276,7 @@ def main():
     dados["falhas"] = falhas
     ARQ.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), "utf-8")
     INTRA.write_text(json.dumps(intra, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    HIST.write_text(json.dumps(hist, separators=(",", ":")), "utf-8")
     print(f"{total - len(falhas)} de {total} itens atualizados.")
 
 

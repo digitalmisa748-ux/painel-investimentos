@@ -4,12 +4,15 @@ Só usa a biblioteca padrão. Se uma fonte falhar, o último valor bom é mantid
 com a data antiga, e a página mostra que aquele item está atrasado.
 """
 import json, sys, time, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 ARQ = Path(__file__).resolve().parent.parent / "data" / "dados.json"
 INTRA = ARQ.with_name("intradia.json")
 HIST = ARQ.with_name("historico.json")
+NOTI = ARQ.with_name("noticias.json")
 BRT = timezone(timedelta(hours=-3))
 
 ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
@@ -23,6 +26,8 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
     ("BTC", "Bitcoin", "cripto", "BTC-USD"), ("ETH", "Ethereum", "cripto", "ETH-USD"),
     ("IBOV", "Ibovespa", "indice", "^BVSP"), ("USD", "Dólar", "indice", "BRL=X"),
 ]
+BUSCA = {"IBOV": "Ibovespa hoje", "USD": "dólar hoje real", "BTC": "bitcoin", "ETH": "ethereum",
+         "SPCX": "SpaceX ações", "TSLA": "Tesla ações", "NVDA": "Nvidia ações"}
 ANOS = {"r1": 1, "r3": 3, "r5": 5}
 
 
@@ -200,6 +205,26 @@ def longo(h):
             "precos": [round(x[1], 4 if x[1] < 10 else 2) for x in h], "fatores": fatores}
 
 
+def noticias(cod, nome):
+    """Até quatro manchetes dos últimos três dias no Google Notícias: título, veículo, link e hora."""
+    q = urllib.parse.urlencode({"q": BUSCA.get(cod, f"{nome} {cod}") + " when:3d", "hl": "pt-BR", "gl": "BR", "ceid": "BR:pt-419"})
+    req = urllib.request.Request(f"https://news.google.com/rss/search?{q}", headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        raiz = ET.fromstring(r.read(3_000_000))
+    limite, itens, vistos = datetime.now(BRT) - timedelta(days=3), [], set()
+    for x in raiz.iter("item"):
+        t, link, f = (x.findtext("title") or "").strip(), x.findtext("link") or "", (x.findtext("source") or "").strip()
+        quando = parsedate_to_datetime(x.findtext("pubDate")).astimezone(BRT)
+        if f and t.endswith(" - " + f):
+            t = t[: -len(f) - 3]
+        if not t or not link.startswith("https://") or quando < limite or t.lower() in vistos:
+            continue
+        vistos.add(t.lower())
+        itens.append({"t": t[:180], "f": f, "l": link, "d": quando.strftime("%Y-%m-%dT%H:%M")})
+    # o Google já ordena por relevância: fica com as quatro primeiras, da mais nova para a mais antiga
+    return sorted(itens[:4], key=lambda i: i["d"], reverse=True)
+
+
 def sgs(codigo, ini=None):
     base = f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{codigo}/dados"
     if ini is None:
@@ -267,11 +292,21 @@ def main():
 
     for a in ATIVOS:
         tentar(a[0], lambda a=a: ativo(*a))
+    manchetes, sem = {}, 0
+    for cod, nome, *_ in ATIVOS:
+        try:
+            manchetes[cod] = noticias(cod, nome)
+        except Exception as e:
+            sem += 1
+            print(f"FALHOU notícias de {nome}: {e}", file=sys.stderr)
+        time.sleep(0.3)
+    if sem == len(ATIVOS):
+        falhas.append("Notícias")
     tentar("Selic", lambda: simples("selic", 432))
     tentar("IPCA", lambda: simples("ipca", 13522))
     tentar("CDI", lambda: mercado.__setitem__("cdi", cdi(hist)))
 
-    total = 2 * len(ATIVOS) + 3
+    total = 2 * len(ATIVOS) + 4
     if len(falhas) == total:
         sys.exit("Nenhuma fonte respondeu; dados anteriores mantidos.")
     dados["atualizado_em"] = datetime.now(BRT).isoformat(timespec="minutes")
@@ -279,6 +314,8 @@ def main():
     ARQ.write_text(json.dumps(dados, ensure_ascii=False, separators=(",", ":")), "utf-8")
     INTRA.write_text(json.dumps(intra, ensure_ascii=False, separators=(",", ":")), "utf-8")
     HIST.write_text(json.dumps(hist, separators=(",", ":")), "utf-8")
+    if manchetes:
+        NOTI.write_text(json.dumps(manchetes, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"{total - len(falhas)} de {total} itens atualizados.")
 
 

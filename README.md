@@ -15,6 +15,8 @@ O endereço do painel aparece em **Settings > Pages** quando a primeira execuç�
 - `data/dados.json` guarda os números de cada atualização.
 - `data/intradia.json` guarda o movimento do último dia (a cada 5 minutos) e dos últimos 5 dias (a cada 30 minutos).
 - `data/historico.json` guarda cinco anos de preços, dia a dia, para os gráficos longos e a busca por data.
+- `data/noticias.json` guarda até quatro manchetes recentes por ativo, do Google Notícias. O robô não julga a importância delas.
+- Os avisos da aba Mercado são calculados na página, em `LIM` e `avisos()`, no `index.html`.
 - `data/eua.json` guarda o código do BDR e os textos de análise das ações americanas.
 - `data/eventos.json` guarda os grandes movimentos do ano de cada ação, com motivo e fonte. O painel calcula a variação e marca os dias no gráfico de 12 meses.
 - `data/analise.json` guarda os indicadores de balanço e os textos de análise, que não mudam todo dia.

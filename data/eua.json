@@ -1,0 +1,21 @@
+{
+ "data": "2026-12-30",
+ "SPCX": {
+  "bdr": "SPCX34",
+  "favor": "Receita do 3º trimestre 161% maior que um ano antes. Foi o primeiro trimestre com lucro no ano, US$ 4,4 bilhões, puxado pela Starlink.",
+  "contra": "Está na bolsa só desde 12 de junho de 2026, então há pouco histórico. Somando os nove primeiros meses, ainda teve prejuízo, e gasta muito com inteligência artificial e foguetes.",
+  "observar": "Se o lucro se repete, os gastos com data centers e a possível união com a Tesla. Elon Musk controla cerca de 82% dos votos."
+ },
+ "TSLA": {
+  "bdr": "TSLA34",
+  "favor": "Entregou cerca de 10% mais carros nos nove primeiros meses do ano. Também investe em carros que andam sozinhos e no robô Optimus.",
+  "contra": "O lucro do 3º trimestre caiu 43% e a receita ficou parada. Boa parte do preço da ação depende de projetos que ainda não dão lucro.",
+  "observar": "Entregas de carros, avanço do táxi sem motorista e do robô, e a possível união com a SpaceX."
+ },
+ "NVDA": {
+  "bdr": "NVDC34",
+  "favor": "Receita e lucro do 3º trimestre mais que dobraram em um ano, com a venda de chips para inteligência artificial.",
+  "contra": "Mais de 90% da receita vem de data centers. Se as empresas de inteligência artificial gastarem menos, ela sente direto.",
+  "observar": "Gastos das grandes empresas com inteligência artificial, concorrência nos chips e regras de venda para a China."
+ }
+}

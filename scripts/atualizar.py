@@ -16,6 +16,7 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
     ("PETR4", "Petrobras", "acao", "PETR4.SA"), ("VALE3", "Vale", "acao", "VALE3.SA"),
     ("ITUB4", "Itaú", "acao", "ITUB4.SA"), ("BBAS3", "Banco do Brasil", "acao", "BBAS3.SA"),
     ("WEGE3", "WEG", "acao", "WEGE3.SA"), ("ABEV3", "Ambev", "acao", "ABEV3.SA"),
+    ("SPCX", "SpaceX", "eua", "SPCX"), ("TSLA", "Tesla", "eua", "TSLA"), ("NVDA", "Nvidia", "eua", "NVDA"),
     ("MXRF11", "Maxi Renda", "fii", "MXRF11.SA"), ("XPML11", "XP Malls", "fii", "XPML11.SA"),
     ("HGLG11", "Pátria Log", "fii", "HGLG11.SA"), ("KNCR11", "Kinea Rendimentos", "fii", "KNCR11.SA"),
     ("GARE11", "Guardian Real Estate", "fii", "GARE11.SA"), ("BTLG11", "BTG Logística", "fii", "BTLG11.SA"),
@@ -67,12 +68,12 @@ def historico(simbolo, extra=()):
 
 def volume(h, neg, simbolo):
     """Dinheiro negociado no último dia completo, comparado com a mediana dos 21 dias anteriores."""
-    if not (simbolo.endswith(".SA") or simbolo.endswith("-USD")):
+    if simbolo.startswith("^") or simbolo.endswith("=X"):
         return None
     agora = datetime.now(BRT)
-    limite = agora.date() if da_b3(simbolo) and agora.hour >= 18 else agora.date() - timedelta(days=1)
-    # na B3 a fonte dá a quantidade de papéis; em cripto, já dá o valor em dólar
-    v = [(d, neg[d] * (c if da_b3(simbolo) else 1)) for d, c, _ in h if neg.get(d) and d <= limite]
+    limite = agora.date() if tem_pregao(simbolo) and agora.hour >= (18 if simbolo.endswith(".SA") else 19) else agora.date() - timedelta(days=1)
+    # em ações e fundos a fonte dá a quantidade de papéis; em cripto, já dá o valor em dólar
+    v = [(d, neg[d] * (c if tem_pregao(simbolo) else 1)) for d, c, _ in h if neg.get(d) and d <= limite]
     if len(v) < 22:
         return None
     normal = sorted(x[1] for x in v[-22:-1])[10]
@@ -121,15 +122,16 @@ def pontos(simbolo):
     return corrigir(pts, simbolo + " intradia")
 
 
-def da_b3(simbolo):
-    return simbolo.endswith(".SA") or simbolo == "^BVSP"
+def tem_pregao(simbolo):
+    """Bolsas abrem e fecham; cripto e dólar negociam sem pregão."""
+    return not simbolo.endswith(("-USD", "=X"))
 
 
 def intradia(simbolo, h, pts):
     """Preço a cada 5 minutos no último dia negociado e a cada 30 minutos nos últimos 5 dias."""
     dia = pts[-1][0].date()
     hoje = [x for x in pts if x[0].date() == dia]
-    if da_b3(simbolo):  # fechamento oficial do pregão anterior
+    if tem_pregao(simbolo):  # fechamento oficial do pregão anterior
         ant = next((x[1] for x in reversed(h) if x[0] < dia), None)
     else:  # negocia 24 horas: último preço antes da meia-noite
         ant = next((x[1] for x in reversed(pts) if x[0].date() < dia), None)
@@ -252,7 +254,7 @@ def main():
         pts = []
         tentar(f"{nome} (gráfico do dia)", lambda: pts.extend(pontos(simb)))
         time.sleep(0.3)
-        h, vol = historico(simb, pts if da_b3(simb) else ())
+        h, vol = historico(simb, pts if tem_pregao(simb) else ())
         ativos[cod] = {"nome": nome, "tipo": tipo, **resumir(h), "volume": vol}
         hist[cod] = longo(h)
         if pts:

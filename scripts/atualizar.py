@@ -1,9 +1,10 @@
-"""Atualiza data/dados.json com cotações (Yahoo Finance) e juros/inflação (Banco Central).
+"""Atualiza data/dados.json com cotações (Yahoo Finance) e juros/inflação (Banco Central)
+e os títulos do Tesouro Direto (Tesouro Nacional).
 
 Só usa a biblioteca padrão. Se uma fonte falhar, o último valor bom é mantido
 com a data antiga, e a página mostra que aquele item está atrasado.
 """
-import json, sys, time, urllib.parse, urllib.request
+import csv, io, json, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -28,6 +29,10 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
 ]
 BUSCA = {"IBOV": "Ibovespa hoje", "USD": "dólar hoje real", "BTC": "bitcoin", "ETH": "ethereum",
          "SPCX": "SpaceX ações", "TSLA": "Tesla ações", "NVDA": "Nvidia ações"}
+TESOURO = [("Selic", 2029), ("Selic", 2031), ("Prefixado", 2029), ("Prefixado", 2032),
+           ("IPCA+", 2029), ("IPCA+", 2035), ("IPCA+", 2045)]
+URL_TESOURO = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/"
+               "796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv")
 ANOS = {"r1": 1, "r3": 3, "r5": 5}
 
 
@@ -261,6 +266,50 @@ def cdi(hist):
             **{k: acum(anos_antes(fim, n)) for k, n in ANOS.items()}}
 
 
+def tesouro(dados, hist):
+    """Preço e taxa dos títulos do Tesouro Direto. O arquivo oficial é grande e sai um dia depois, então só baixa se faltar dia."""
+    hoje = datetime.now(BRT).date()
+    util = hoje - timedelta(days=1)
+    while util.weekday() > 4:
+        util -= timedelta(days=1)
+    if dados.get("tesouro", {}).get("data", "") >= util.isoformat():
+        return
+    req = urllib.request.Request(URL_TESOURO, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=120) as r:
+        ler_tesouro(io.TextIOWrapper(r, "latin-1"), dados, hist, anos_antes(hoje, 5) - timedelta(days=45))
+
+
+def ler_tesouro(linhas, dados, hist, desde):
+    num = lambda x: float(x.replace(".", "").replace(",", "."))
+    series, venc = {t: {} for t in TESOURO}, {}
+    for l in csv.reader(linhas, delimiter=";"):
+        if len(l) < 7 or not l[0].startswith("Tesouro ") or "/" not in l[1]:
+            continue
+        t = (l[0][8:], int(l[1][-4:]))
+        if t in series and iso(l[2]) >= desde and num(l[6]) > 0:
+            series[t][iso(l[2])] = (num(l[3]), num(l[5]), num(l[6]))  # taxa e preço de quem compra, preço de quem vende
+            venc[t] = iso(l[1])
+    titulos = []
+    for (tipo, ano), dias in series.items():
+        if not dias:
+            continue
+        h = [(d, x[2], x[2]) for d, x in sorted(dias.items())]
+        d = h[-1][0]
+
+        def ret(alvo):
+            antes = [x for x in h if x[0] <= alvo]
+            return round((h[-1][1] / antes[-1][1] - 1) * 100, 2) if antes else None
+
+        cod = f"TD-{tipo}-{ano}"
+        titulos.append({"cod": cod, "tipo": tipo, "nome": f"{tipo} {ano}", "vence": venc[tipo, ano].isoformat(), "data": d.isoformat(),
+                        "taxa": dias[d][0], "compra": dias[d][1], "ano": ret(d.replace(month=1, day=1) - timedelta(days=1)),
+                        **{k: ret(anos_antes(d, n)) for k, n in ANOS.items()}})
+        hist[cod] = longo(h)
+    if not titulos:
+        raise RuntimeError("nenhum título encontrado no arquivo do Tesouro")
+    dados["tesouro"] = {"data": max(t["data"] for t in titulos), "titulos": titulos}
+
+
 def main():
     dados = json.loads(ARQ.read_text("utf-8")) if ARQ.exists() else {}
     ativos, mercado = dados.setdefault("ativos", {}), dados.setdefault("mercado", {})
@@ -305,8 +354,9 @@ def main():
     tentar("Selic", lambda: simples("selic", 432))
     tentar("IPCA", lambda: simples("ipca", 13522))
     tentar("CDI", lambda: mercado.__setitem__("cdi", cdi(hist)))
+    tentar("Tesouro Direto", lambda: tesouro(dados, hist))
 
-    total = 2 * len(ATIVOS) + 4
+    total = 2 * len(ATIVOS) + 5
     if len(falhas) == total:
         sys.exit("Nenhuma fonte respondeu; dados anteriores mantidos.")
     dados["atualizado_em"] = datetime.now(BRT).isoformat(timespec="minutes")

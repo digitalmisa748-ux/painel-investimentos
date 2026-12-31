@@ -27,3 +27,5 @@ Se uma fonte falhar, o painel mantém o último valor e avisa no topo. O GitHub 
 Material de estudo, não é recomendação de compra ou venda.
 
 A aba Comparar mostra até oito ativos no mesmo gráfico, todos partindo do zero, em reais e com dividendos reinvestidos (`comparar()`, no `index.html`).
+
+A aba Tesouro usa o arquivo oficial de preços e taxas do Tesouro Transparente (Tesouro Nacional). Os títulos ficam na lista `TESOURO`, em `scripts/atualizar.py`; troque os que vencerem.

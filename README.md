@@ -29,3 +29,5 @@ Material de estudo, não é recomendação de compra ou venda.
 A aba Comparar mostra até oito ativos no mesmo gráfico, todos partindo do zero, em reais e com dividendos reinvestidos (`comparar()`, no `index.html`).
 
 A aba Tesouro usa o arquivo oficial de preços e taxas do Tesouro Transparente (Tesouro Nacional). Os títulos ficam na lista `TESOURO`, em `scripts/atualizar.py`; troque os que vencerem.
+
+A aba Simular é uma carteira de mentira. As aplicações ficam só no navegador de quem usa (`localStorage`) e nunca vão para este repositório.

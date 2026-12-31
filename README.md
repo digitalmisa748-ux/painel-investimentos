@@ -25,3 +25,5 @@ O endereço do painel aparece em **Settings > Pages** quando a primeira execuç�
 Se uma fonte falhar, o painel mantém o último valor e avisa no topo. O GitHub pausa a rotina de repositórios públicos sem atividade por 60 dias; as próprias atualizações diárias contam como atividade.
 
 Material de estudo, não é recomendação de compra ou venda.
+
+A aba Comparar mostra até oito ativos no mesmo gráfico, todos partindo do zero, em reais e com dividendos reinvestidos (`comparar()`, no `index.html`).

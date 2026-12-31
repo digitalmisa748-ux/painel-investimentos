@@ -1,6 +1,69 @@
 {
  "PETR4": [
   {
+   "data": "2022-05-24",
+   "tipo": "Dividendo",
+   "motivo": "A maior parte da queda foi desconto de dividendo: a ação passou a ser negociada sem o direito a cerca de R$ 3,72. Sem esse efeito, o dia foi de queda de 2,7%.",
+   "fonte": "Cálculo do painel",
+   "link": null
+  },
+  {
+   "data": "2022-08-12",
+   "tipo": "Dividendo",
+   "motivo": "A queda foi só desconto de dividendo: a ação passou a ser negociada sem o direito a cerca de R$ 6,73. Sem esse efeito, o dia foi de alta de 7,4%.",
+   "fonte": "Cálculo do painel",
+   "link": null
+  },
+  {
+   "data": "2022-10-03",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno de 2022. A disputa entre Lula e Bolsonaro veio mais apertada que nas pesquisas, com um Congresso mais à direita.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/2022/10/03/ibovespa-fecha-em-alta-de-mais-de-5-com-forca-da-petrobras-e-exterior-positivo/"
+  },
+  {
+   "data": "2022-10-24",
+   "tipo": "Política",
+   "motivo": "A poucos dias do 2º turno, o ex-deputado Roberto Jefferson, aliado de Bolsonaro, atirou contra policiais federais. As ações de estatais, que tinham subido muito na semana anterior, devolveram o ganho.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=1964145"
+  },
+  {
+   "data": "2022-10-31",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois da vitória de Lula em 2022. O mercado deixou de contar com a privatização, e o JPMorgan piorou a recomendação.",
+   "fonte": "Seu Dinheiro",
+   "link": "https://www.seudinheiro.com/2022/empresas/petrobras-petr3-petr4-petroleo-jp-morgan-rens/"
+  },
+  {
+   "data": "2022-11-22",
+   "tipo": "Dividendo",
+   "motivo": "Metade da queda foi desconto de dividendo de cerca de R$ 1,75 por ação. Sem esse efeito, o dia ainda foi de queda de 6,8%, e a causa do restante não foi pesquisada.",
+   "fonte": "Cálculo do painel",
+   "link": null
+  },
+  {
+   "data": "2022-12-14",
+   "tipo": "Política",
+   "motivo": "A Câmara aprovou uma mudança na Lei das Estatais que facilitava indicar políticos para o comando dessas empresas.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/2022/12/14/petrobras-desaba-na-bolsa-apos-proposta-para-alterar-a-lei-das-estatais/"
+  },
+  {
+   "data": "2024-03-08",
+   "tipo": "Dividendo",
+   "motivo": "A empresa decidiu guardar o lucro que sobrou de 2023 e não pagar o dividendo extra que os investidores esperavam.",
+   "fonte": "NeoFeed",
+   "link": "https://neofeed.com.br/negocios/os-dois-cortes-da-petrobras-dos-dividendos-e-do-mercado"
+  },
+  {
+   "data": "2024-08-26",
+   "tipo": "Petróleo",
+   "motivo": "O petróleo subiu com a tensão no Oriente Médio, e o Morgan Stanley passou a recomendar a compra da ação.",
+   "fonte": "Forbes",
+   "link": "https://forbes.com.br/forbes-money/2024/08/ibovespa-avanca-puxado-por-petrobras-com-alta-do-petroleo/"
+  },
+  {
    "data": "2026-03-02",
    "tipo": "Petróleo",
    "motivo": "A guerra no Irã começou em 28/02 e fechou o Estreito de Ormuz, por onde passa cerca de um quinto do petróleo do mundo. O barril disparou.",
@@ -59,11 +122,46 @@
  ],
  "VALE3": [
   {
+   "data": "2022-11-04",
+   "tipo": "China",
+   "motivo": "Notícias de que a China poderia aliviar as regras contra a covid. O minério subiu quase 5%.",
+   "fonte": "Suno",
+   "link": "https://www.suno.com.br/noticias/ibovespa-hoje-04112022-vale-vale3/"
+  },
+  {
+   "data": "2022-11-11",
+   "tipo": "China",
+   "motivo": "A China confirmou que aliviaria parte das regras contra a covid. Foi a maior alta da ação desde março de 2020.",
+   "fonte": "Notícias Agrícolas (Reuters)",
+   "link": "https://www.noticiasagricolas.com.br/noticia/333141"
+  },
+  {
+   "data": "2024-09-26",
+   "tipo": "China",
+   "motivo": "O governo chinês prometeu mais medidas para reanimar a economia e o setor de imóveis, que usa muito aço.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/mercados/ibovespa-fecha-em-alta-com-promessas-de-mais-estimulos-da-china-vale-avanca-6/"
+  },
+  {
+   "data": "2025-04-08",
+   "tipo": "China",
+   "motivo": "Guerra de tarifas entre Estados Unidos e China. O medo era a China crescer menos e comprar menos minério.",
+   "fonte": "Seu Dinheiro",
+   "link": "https://www.seudinheiro.com/2025/empresas/acao-da-vale-vale3-chega-a-cair-mais-de-5-e-valor-de-mercado-da-mineradora-vai-ao-menor-nivel-em-cinco-anos-ccgg"
+  },
+  {
    "data": "2026-02-03",
    "tipo": "Estrangeiros",
    "motivo": "Entrada de dinheiro de fora na bolsa, somada ao Itaú BBA, que passou a estimar um preço maior para a ação. O minério caiu nesse dia, e ela subiu mesmo assim.",
    "fonte": "Bloomberg Línea",
    "link": "https://www.bloomberglinea.com.br/mercados/ibovespa-fecha-em-alta-com-fluxo-estrangeiro-e-disparada-de-quase-5-da-vale/?outputType=amp"
+  },
+  {
+   "data": "2026-03-03",
+   "tipo": "Guerra",
+   "motivo": "A guerra no Irã piorou e derrubou as bolsas do mundo. Investidores saíram das ações, mesmo com o minério em alta na China.",
+   "fonte": "Times Brasil",
+   "link": "https://timesbrasil.com.br/investimentos/bolsa/ibovespa-tem-maior-queda-do-ano-e-volta-aos-183-mil-pontos-com-escalada-no-oriente-medio-e-dolar-forte/"
   },
   {
    "data": "2026-04-29",
@@ -103,6 +201,34 @@
  ],
  "ITUB4": [
   {
+   "data": "2022-10-03",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno de 2022. A disputa entre Lula e Bolsonaro veio mais apertada que nas pesquisas, com um Congresso mais à direita.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/2022/10/03/ibovespa-fecha-em-alta-de-mais-de-5-com-forca-da-petrobras-e-exterior-positivo/"
+  },
+  {
+   "data": "2023-02-08",
+   "tipo": "Balanço",
+   "motivo": "O banco já separou dinheiro para cobrir toda a perda com a crise da Americanas. Isso aliviou o medo sobre os resultados de 2023.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=2052361"
+  },
+  {
+   "data": "2025-05-09",
+   "tipo": "Balanço",
+   "motivo": "Lucro recorde no 1º trimestre, 14% maior que um ano antes, com calotes sob controle.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/itau-itub4-empolga-com-resultados-e-sobe-forte-acao-ainda-vale-a-pena-rnda/"
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "Política",
+   "motivo": "Flávio Bolsonaro foi anunciado como candidato a presidente. O mercado contava com outro nome da direita, e a bolsa teve a maior queda em quase cinco anos.",
+   "fonte": "Investidor10",
+   "link": "https://investidor10.com.br/amp/noticias/ibovespa-afunda-e-tem-pior-queda-em-quase-cinco-anos-com-ruido-eleitoral-117213/"
+  },
+  {
    "data": "2026-09-02",
    "tipo": "Política",
    "motivo": "Pesquisas mostraram disputa apertada para presidente, e a bolsa teve a maior alta desde março.",
@@ -139,6 +265,48 @@
   }
  ],
  "BBAS3": [
+  {
+   "data": "2022-10-03",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno de 2022. A disputa entre Lula e Bolsonaro veio mais apertada que nas pesquisas, com um Congresso mais à direita.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/2022/10/03/ibovespa-fecha-em-alta-de-mais-de-5-com-forca-da-petrobras-e-exterior-positivo/"
+  },
+  {
+   "data": "2022-10-24",
+   "tipo": "Política",
+   "motivo": "A poucos dias do 2º turno, o ex-deputado Roberto Jefferson, aliado de Bolsonaro, atirou contra policiais federais. As ações de estatais, que tinham subido muito na semana anterior, devolveram o ganho.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=1964145"
+  },
+  {
+   "data": "2025-05-16",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 1º trimestre veio bem abaixo do esperado, com mais calotes no agronegócio. O banco suspendeu parte das previsões do ano.",
+   "fonte": "NeoFeed",
+   "link": "https://neofeed.com.br/negocios/inadimplencia-do-agro-pesa-e-banco-do-brasil-afunda-na-bolsa/"
+  },
+  {
+   "data": "2025-08-01",
+   "tipo": "Balanço",
+   "motivo": "Dados do Banco Central mostraram lucro de só cerca de R$ 500 milhões em maio, contra R$ 1,7 bilhão em abril.",
+   "fonte": "IstoÉ Dinheiro",
+   "link": "https://istoedinheiro.com.br/banco-do-brasil-bbas3-inferno-astral"
+  },
+  {
+   "data": "2025-08-19",
+   "tipo": "Política",
+   "motivo": "Dúvidas sobre como os bancos brasileiros lidariam com as sanções dos Estados Unidos (Lei Magnitsky), depois de uma decisão do Supremo.",
+   "fonte": "Money Times",
+   "link": "https://www.moneytimes.com.br/banco-do-brasil-bbas3-por-que-acoes-voltaram-a-cair-nesta-segunda-rnda/"
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "Política",
+   "motivo": "Flávio Bolsonaro foi anunciado como candidato a presidente. O mercado contava com outro nome da direita, e a bolsa teve a maior queda em quase cinco anos.",
+   "fonte": "Investidor10",
+   "link": "https://investidor10.com.br/amp/noticias/ibovespa-afunda-e-tem-pior-queda-em-quase-cinco-anos-com-ruido-eleitoral-117213/"
+  },
   {
    "data": "2026-09-02",
    "tipo": "Política",
@@ -191,6 +359,27 @@
  ],
  "WEGE3": [
   {
+   "data": "2023-10-25",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 3º trimestre subiu 13%, mas a venda cresceu só 2%, abaixo do esperado, com menos procura por energia solar no Brasil.",
+   "fonte": "Forbes",
+   "link": "https://forbes.com.br/forbes-money/2023/10/acao-da-weg-desaba-apos-receita-abaixo-das-expectativas/"
+  },
+  {
+   "data": "2024-07-31",
+   "tipo": "Balanço",
+   "motivo": "O resultado do 2º trimestre passou do esperado, principalmente a sobra em cada venda (margem).",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/mercados/weg-wege3-supera-projecoes-no-2o-tri-e-justifica-visao-positiva-recente-acao-salta/"
+  },
+  {
+   "data": "2025-04-30",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 1º trimestre subiu 16%, mas o mercado esperava mais. Vendas e margem decepcionaram.",
+   "fonte": "InfoMoney",
+   "link": "https://www.infomoney.com.br/?p=2849088"
+  },
+  {
    "data": "2026-04-29",
    "tipo": "Balanço",
    "motivo": "O lucro do 1º trimestre caiu 5,7% e ficou abaixo do esperado, com menos projetos de energia solar no Brasil e dólar mais barato.",
@@ -220,6 +409,34 @@
   }
  ],
  "ABEV3": [
+  {
+   "data": "2022-10-03",
+   "tipo": "Política",
+   "motivo": "Primeiro pregão depois do 1º turno de 2022. A disputa entre Lula e Bolsonaro veio mais apertada que nas pesquisas, com um Congresso mais à direita.",
+   "fonte": "Bloomberg Línea",
+   "link": "https://www.bloomberglinea.com.br/2022/10/03/ibovespa-fecha-em-alta-de-mais-de-5-com-forca-da-petrobras-e-exterior-positivo/"
+  },
+  {
+   "data": "2024-02-29",
+   "tipo": "Balanço",
+   "motivo": "Resultado do 4º trimestre de 2023 abaixo do esperado, e a previsão de custos para 2024 também decepcionou.",
+   "fonte": "Brazil Journal",
+   "link": "https://braziljournal.com/ambev-desaba-com-miss-no-ebitda-e-lucro-mercado-ve-guidance-desapontador/"
+  },
+  {
+   "data": "2025-02-26",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 4º trimestre de 2024 passou do esperado, e a empresa anunciou R$ 2 bilhões em dividendos.",
+   "fonte": "Exame",
+   "link": "https://www.exame.com/insight/na-ambev-desafio-sera-equilibrar-crescimento-de-custos-com-avanco-da-receita-diz-cfo/p/"
+  },
+  {
+   "data": "2025-07-31",
+   "tipo": "Balanço",
+   "motivo": "O lucro do 2º trimestre subiu, mas a venda de cerveja no Brasil caiu 9%.",
+   "fonte": "Portal Tela",
+   "link": "https://www.portaltela.com/noticias/economia/2025/07/31/ambev-decepciona-no-segundo-trimestre-e-gera-reacoes-negativas-entre-analistas/"
+  },
   {
    "data": "2026-02-12",
    "tipo": "Balanço",

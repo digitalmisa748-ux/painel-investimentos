@@ -1,0 +1,17 @@
+on: {push: {branches: [teste-tesouro]}}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p t
+          U=https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/796d2059-14e9-44e3-80c9-2d9e30b405c1/download/precotaxatesourodireto.csv
+          curl -sSL -m 200 -A "Mozilla/5.0" -w '%{http_code} %{size_download} %{time_total} %{url_effective}\n' -o /tmp/a.csv "$U" > t/info.txt 2>&1 || true
+          head -c 600 /tmp/a.csv | iconv -f latin1 -t utf8 > t/head.txt || true
+          grep -aE ';(2[0-9]|3[01])/12/2026;' /tmp/a.csv | iconv -f latin1 -t utf8 > t/fim.txt || true
+          grep -aE '^Tesouro (Selic|IPCA\+|Prefixado);' /tmp/a.csv | grep -aE ';[0-9]{2}/[0-9]{2}/202[1-6];' | iconv -f latin1 -t utf8 | gzip > t/serie.csv.gz || true
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git add t; git commit -qm "teste [skip ci]"; git push -q

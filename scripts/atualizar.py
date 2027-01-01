@@ -39,7 +39,7 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
 BUSCA = {"IBOV": "Ibovespa hoje", "USD": "dólar hoje real", "BTC": "bitcoin", "ETH": "ethereum",
          "SPCX": "SpaceX ações", "TSLA": "Tesla ações", "NVDA": "Nvidia ações",
          "VMM": "Viridis terras raras", "BRE": '"Brazilian Rare Earths"', "SGQ": '"St George Mining"', "ARA": "Aclara terras raras",
-         "BYD": "BYD ações", "YADEA": "Yadea", "SGML": "Sigma Lithium"}
+         "BYD": "BYD ações", "YADEA": '"Yadea" moto elétrica', "SGML": '"Sigma Lithium"'}
 CNPJ = {"PETR4": "33.000.167/0001-01", "VALE3": "33.592.510/0001-54", "ITUB4": "60.872.504/0001-23",
         "BBAS3": "00.000.000/0001-91", "WEGE3": "84.429.695/0001-11", "ABEV3": "07.526.557/0001-00"}
 TESOURO = [("Selic", 2029), ("Selic", 2031), ("Prefixado", 2029), ("Prefixado", 2032),

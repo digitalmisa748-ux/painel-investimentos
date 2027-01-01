@@ -4,10 +4,12 @@
   "bolsa": "Hong Kong", "codigo": "1211", "faz": "Carros", "papel": "Carros elétricos e híbridos, e baterias",
   "brasil": "Tem fábrica em Camaçari, na Bahia, que chegou a 160 mil carros produzidos em dezembro de 2026. De janeiro a outubro, emplacou 193.227 veículos no país.",
   "favor": "Vendeu 4,6 milhões de veículos em 2026, contando os híbridos. As vendas fora da China cresceram 76,5%, e o lucro do 3º trimestre subiu 28%.",
-  "contra": "O total vendido em 2026 ficou igual ao de 2025, e o lucro dos nove primeiros meses caiu 4,2%. Os estoques cresceram 60% desde dezembro de 2025.",
+  "contra": "As vendas na China caíram cerca de 23% em 2026, e o total ficou igual ao de 2025, abaixo da meta de 5 milhões. Os estoques cresceram 60% entre dezembro e setembro. Em dezembro, os Estados Unidos proibiram carros chineses até pelo menos 2042.",
   "observar": "O imposto de 35% sobre kits de carros desmontados, que passou a valer no Brasil em 01/01/2027, as vendas na China e o tamanho dos estoques.",
   "fontes": [
    ["CnEVPost, vendas de 2026", "https://cnevpost.com/2027/01/01/byd-sales-dec-2026/"],
+   ["Eletric Vehicles, meta e vendas na China", "https://eletric-vehicles.com/byd/byd-misses-5-million-sales-guidance-as-china-slump-erases-overseas-surge/"],
+   ["Terra, lei dos Estados Unidos", "https://www.terra.com.br/noticias/mundo/trump-assina-lei-que-proibe-venda-de-carros-chineses-nos-eua-ate-2042,d94201cf5e64f2b6c3028d9f3473153dq9k13b2z.html"],
    ["GoodCarBadCar, 3º trimestre", "https://www.goodcarbadcar.net/byd-q3-2026-earnings-inventory-exports/"],
    ["Auto+ TV, Camaçari", "https://www.automaistv.com.br/destaque/byd-camacari-160-mil-carros-10-mil-funcionarios/"],
    ["Quenty, imposto dos kits", "https://quenty.com.br/resumo/31-dezembro-2026/kits-importados-para-eletricos-montados-no-brasil-terao-tarifa-de-35-em-2027"]

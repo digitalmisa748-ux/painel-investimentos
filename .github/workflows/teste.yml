@@ -7,23 +7,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p t /tmp/z; cd /tmp/z
-          B=https://dados.cvm.gov.br/dados
-          for u in CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2026.zip CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_2025.zip FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip; do
-            curl -sSL -m 150 -A "Mozilla/5.0" -w "%{http_code} %{size_download} %{time_total} $u\n" -O "$B/$u" >> $GITHUB_WORKSPACE/t/info.txt 2>&1 || true; done
-          cd $GITHUB_WORKSPACE
-          python3 - <<'P' > t/saida.txt 2>&1
-          import zipfile,glob
-          for z in sorted(glob.glob('/tmp/z/*.zip')):
-              try: f=zipfile.ZipFile(z)
-              except Exception as e: print(z,e); continue
-              print(z,f.namelist())
-              for n in f.namelist():
-                  if not ('distribuicao_capital' in n or 'inf_mensal_fii_' in n): continue
-                  L=f.read(n).decode('latin-1').splitlines(); print('##',n,len(L)); print(L[0])
-                  ch=['PETROBRAS','VALE S','ITAU UNIBANCO HOLDING','ITAÚ UNIBANCO HOLDING','BCO BRASIL','BANCO DO BRASIL','WEG S','AMBEV S','MAXI RENDA','XP MALLS','LOG ','KINEA RENDIMENTOS','GUARDIAN','BTG PACTUAL LOG','BRMXRF','BRXPML','BRHGLG','BRKNCR','BRGARE','BRBTLG']
-                  m=[l for l in L[1:] if any(c in l.upper() for c in ch)]
-                  print('\n'.join(m[-90:] if 'mensal' in n else m))
-          P
-          git config user.name Claude; git config user.email noreply@anthropic.com
+          cd scripts; python3 -B -c "
+          import atualizar as a, json
+          d={}
+          a.cvm(d); print(json.dumps(d,indent=1))
+          for l in a.zip_cvm('FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip','_geral_'):
+              if l['Codigo_ISIN'][2:6] in('MXRF','XPML','HGLG','KNCR','GARE','BTLG') and l['Data_Referencia'][:7]>'2026-10': print(l['CNPJ_Fundo_Classe'],l['Nome_Fundo_Classe'],l['Codigo_ISIN'],l['Data_Referencia'],l['Quantidade_Cotas_Emitidas'])
+          " > ../t/r2.txt 2>&1 || true
+          cd ..; git config user.name Claude; git config user.email noreply@anthropic.com
           git add t; git commit -qm "teste [skip ci]"; git push -q

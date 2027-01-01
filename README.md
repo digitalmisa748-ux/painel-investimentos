@@ -18,6 +18,7 @@ O endereço do painel aparece em **Settings > Pages** quando a primeira execuç�
 - `data/noticias.json` guarda até quatro manchetes recentes por ativo, do Google Notícias. O robô não julga a importância delas.
 - Os avisos da aba Mercado são calculados na página, em `LIM` e `avisos()`, no `index.html`.
 - `data/eua.json` guarda o código do BDR e os textos de análise das ações americanas.
+- `data/raras.json` guarda os textos da aba Terras raras (etapa do projeto, previsão, a favor, contra, o que observar e fontes). Os preços vêm das bolsas da Austrália (`.AX`) e do Canadá (`.TO`) e são convertidos para reais com `AUD` e `CAD`.
 - `data/eventos.json` guarda os grandes movimentos dos últimos cinco anos de cada ação, com motivo e fonte. O painel calcula a variação e marca os dias nos gráficos de 12 meses a 5 anos.
 - `data/analise.json` guarda os indicadores de balanço e os textos de análise, que não mudam todo dia.
 - Para acompanhar outro ativo, acrescente uma linha em `ATIVOS`, no script. Ações e fundos também precisam de uma entrada em `data/analise.json` para aparecer nas tabelas.

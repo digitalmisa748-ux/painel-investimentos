@@ -1,0 +1,53 @@
+{
+ "data": "2027-01-01",
+ "VMM": {
+  "bolsa": "Austrália (ASX)", "codigo": "VMM", "projeto": "Colossus", "local": "Poços de Caldas, MG",
+  "etapa": "Projeto estudado, esperando a licença para construir",
+  "previsao": "Começar a produzir no segundo semestre de 2028",
+  "favor": "O estudo que mostra se a mina vale a pena ficou pronto em agosto de 2026. Já tem contrato para vender à Solvay cerca de 64% da produção prevista de 2029 a 2034.",
+  "contra": "Ainda não produz. Precisa de cerca de US$ 449 milhões antes de começar. O Tribunal de Contas de Minas suspendeu o licenciamento em 10/12/2026, e ele só voltou a andar por uma liminar, que é uma decisão provisória, em 21/12.",
+  "observar": "A resposta do órgão ambiental de Minas (Feam) sobre a licença de instalação, se a liminar se mantém e de onde virá o dinheiro da obra.",
+  "fontes": [
+   ["CNN Brasil, ações em 2026", "https://www.cnnbrasil.com.br/infra/acoes-de-mineradoras-com-projetos-de-terras-raras-no-brasil-encerram-2026-com-altas-de-ate-157/"],
+   ["Mining.com.au, estudo e custo", "https://mining.com.au/viridis-secures-over-168-million-for-colossus-reports-positive-dfs/"],
+   ["Jornal de Poços, liminar", "https://pocosja.com.br/noticia/cidade/2026/12/21/tjmg-concede-liminar-a-viridis-e-suspende-decisao-do-tce-mg-sobre-o-projeto-colossus/"]
+  ]
+ },
+ "BRE": {
+  "bolsa": "Austrália (ASX)", "codigo": "BRE", "projeto": "Monte Alto", "local": "Bahia",
+  "etapa": "Em estudo, com licença só para mineração de teste",
+  "previsao": "Começar a obra em janeiro de 2029 e vender a partir de janeiro de 2030",
+  "favor": "A primeira fase custa bem menos que os projetos da Viridis e da Aclara: cerca de US$ 87 milhões. A empresa também quer montar uma refinaria em Camaçari.",
+  "contra": "Ainda não produz, não tem o dinheiro da obra nem contrato de venda fechado para a primeira fase. Antigos donos de áreas na Bahia processam a empresa por ela ter recomprado 4 milhões de ações por 1 dólar australiano. A empresa diz que cumpriu o contrato, e não há decisão final.",
+  "observar": "A entrega do estudo ambiental, prevista para o começo de 2027, o novo estudo do projeto e o andamento do processo.",
+  "fontes": [
+   ["Comunicado da empresa, no Yahoo Finance", "https://finance.yahoo.com/markets/commodities/articles/brazilian-rare-earths-targets-first-130000342.html"],
+   ["Olhar Digital, processo", "https://olhardigital.com.br/2026/10/16/pro/mineradora-paga-1-dolar-por-terras-raras-na-bahia/"]
+  ]
+ },
+ "SGQ": {
+  "bolsa": "Austrália (ASX)", "codigo": "SGQ", "projeto": "Araxá", "local": "Araxá, MG",
+  "etapa": "Em estudo, ainda sem nenhuma das licenças ambientais",
+  "previsao": "Sem data para abrir a mina. O contrato de venda prevê entregas a partir de janeiro de 2029",
+  "favor": "Tem nióbio além de terras raras e fica ao lado da mina da CBMM. Tinha 86,2 milhões de dólares australianos em caixa em setembro de 2026 e fechou contrato de cinco anos com a americana Phoenix para cerca de 20% da produção prevista.",
+  "contra": "Ainda não produz, e a própria empresa diz que falta estudo para saber se a mina é viável. Em 2026 levantou 60 milhões de dólares australianos vendendo ações novas, o que diminui a fatia de quem já era sócio.",
+  "observar": "A usina de teste, prevista para janeiro de 2027, a medição da área de East Araxá, prevista para fevereiro, e a resposta do órgão ambiental de Minas ao pedido de licença.",
+  "fontes": [
+   ["Relatório da empresa, outubro de 2026", "https://www.stgm.com.au/pdf/41471e8d-eeb3-4cf4-8675-738c1a53ec47/Platform/ListPage/Quarterly-Activities-and-Cashflow-Report.pdf"],
+   ["Discovery Alert, contrato", "https://discoveryalert.com/asx-stock-news/mining/sgq-st-george-mining-araxa-rare-earths-offtake-november-2026/"],
+   ["Discovery Alert, East Araxá", "https://discoveryalert.com/asx-stock-news/mining/sgq-st-george-mining-east-araxa-assays-december-2026/"]
+  ]
+ },
+ "ARA": {
+  "bolsa": "Canadá (TSX)", "codigo": "ARA", "projeto": "Carina", "local": "Nova Roma, GO",
+  "etapa": "Projeto estudado, esperando a primeira licença ambiental",
+  "previsao": "Começar a produzir em 2029",
+  "favor": "Concluiu em 2026 o estudo que mostra se a mina vale a pena. O projeto é forte em disprósio e térbio, usados em ímãs que aguentam calor. Uma agência do governo dos Estados Unidos prometeu até US$ 5 milhões para desenvolver o projeto.",
+  "contra": "Ainda não produz, e o investimento previsto é de R$ 4,17 bilhões, que ainda precisa ser levantado. O órgão ambiental de Goiás aplicou cinco autos de infração, que somam R$ 466.750. A empresa nega as irregularidades e contesta três deles.",
+  "observar": "A audiência pública de 27/01/2027, a licença prévia, esperada para o primeiro semestre, e o financiamento.",
+  "fontes": [
+   ["Carta da empresa aos acionistas, no Yahoo Finance", "https://finance.yahoo.com/markets/stocks/articles/letter-shareholders-120000086.html"],
+   ["Jornal Opção, multas e investimento", "https://www.jornalopcao.com.br/meio-ambiente/aclara-mantem-prazo-do-projeto-de-r-4-17-bi-de-terras-raras-apos-autuacao-semad-aponta-omissoes-sobre-quilombola-negociacoes-de-terras-e-impactos-ambientais-906023/"]
+  ]
+ }
+}

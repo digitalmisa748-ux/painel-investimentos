@@ -33,3 +33,5 @@ A aba Tesouro usa o arquivo oficial de preços e taxas do Tesouro Transparente (
 A aba Simular é uma carteira de mentira, com compras, vendas e trocas em qualquer data. As aplicações ficam só no navegador de quem usa (`localStorage`) e nunca vão para este repositório.
 
 O número de acionistas das empresas, os cotistas e o valor patrimonial dos fundos vêm dos dados abertos da CVM, lidos uma vez por dia por `cvm()`, em `scripts/atualizar.py`.
+
+A previsão da aba Tesouro usa as medianas do Boletim Focus (Banco Central), lidas por `focus()`, e a função `projeta()` no `index.html`. Desconta imposto de renda e a taxa da B3.

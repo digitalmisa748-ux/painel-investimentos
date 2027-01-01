@@ -357,6 +357,22 @@ def cvm(dados):
     dados["cvm"] = novo
 
 
+def focus():
+    """Mediana das previsões do mercado para inflação e Selic de cada ano (Boletim Focus, Banco Central)."""
+    desde = (datetime.now(BRT).date() - timedelta(days=25)).isoformat()
+    q = urllib.parse.urlencode({
+        "$filter": f"(Indicador eq 'IPCA' or Indicador eq 'Selic') and baseCalculo eq 0 and Data ge '{desde}'",
+        "$orderby": "Data desc", "$top": "400", "$format": "json",
+        "$select": "Indicador,Data,DataReferencia,Mediana"}, quote_via=urllib.parse.quote, safe="$")
+    linhas = baixar("https://olinda.bcb.gov.br/olinda/servico/Expectativas/versao/v1/odata/ExpectativasMercadoAnuais?" + q)["value"]
+    saida = {"data": max(l["Data"] for l in linhas), "ipca": {}, "selic": {}}
+    for l in linhas:  # da mais nova para a mais antiga: vale a primeira de cada ano
+        saida[l["Indicador"].lower()].setdefault(str(l["DataReferencia"]), round(float(l["Mediana"]), 2))
+    if not saida["ipca"] or not saida["selic"]:
+        raise RuntimeError("previsões incompletas")
+    return saida
+
+
 def main():
     dados = json.loads(ARQ.read_text("utf-8")) if ARQ.exists() else {}
     ativos, mercado = dados.setdefault("ativos", {}), dados.setdefault("mercado", {})
@@ -403,8 +419,9 @@ def main():
     tentar("CDI", lambda: mercado.__setitem__("cdi", cdi(hist)))
     tentar("Tesouro Direto", lambda: tesouro(dados, hist))
     tentar("CVM", lambda: cvm(dados))
+    tentar("Previsões do Focus", lambda: mercado.__setitem__("focus", focus()))
 
-    total = 2 * len(ATIVOS) + 6
+    total = 2 * len(ATIVOS) + 7
     if len(falhas) == total:
         sys.exit("Nenhuma fonte respondeu; dados anteriores mantidos.")
     dados["atualizado_em"] = datetime.now(BRT).isoformat(timespec="minutes")

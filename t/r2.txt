@@ -1,0 +1,69 @@
+{
+ "cvm": {
+  "lido": "2027-01-01",
+  "acionistas": {
+   "PETR4": {
+    "n": 1183775,
+    "ano": 2026
+   },
+   "VALE3": {
+    "n": 777804,
+    "ano": 2026
+   },
+   "ITUB4": {
+    "n": 667798,
+    "ano": 2026
+   },
+   "BBAS3": {
+    "n": 1551254,
+    "ano": 2026
+   },
+   "WEGE3": {
+    "n": 414049,
+    "ano": 2026
+   },
+   "ABEV3": {
+    "n": 213087,
+    "ano": 2026
+   }
+  },
+  "fundos": {
+   "XPML11": {
+    "ref": "2026-11",
+    "vp": 105.2745,
+    "cotistas": 795552
+   },
+   "HGLG11": {
+    "ref": "2026-11",
+    "vp": 166.9082,
+    "cotistas": 631025
+   },
+   "KNCR11": {
+    "ref": "2026-11",
+    "vp": 102.3974,
+    "cotistas": 603529
+   },
+   "GARE11": {
+    "ref": "2026-11",
+    "vp": 9.828,
+    "cotistas": 572723
+   },
+   "BTLG11": {
+    "ref": "2026-11",
+    "vp": 106.1988,
+    "cotistas": 552780
+   },
+   "MXRF11": {
+    "ref": "2026-11",
+    "vp": 9.2942,
+    "cotistas": 1636540
+   }
+  }
+ }
+}
+11.728.688/0001-47 PÁTRIA LOG - FUNDO DE INVESTIMENTO IMOBILIÁRIO BRHGLGCTF004 2026-11-01 46729643
+11.839.593/0001-09 BTGP LOGISTICA FII BRBTLGCTF000 2026-11-01 78512350
+16.706.958/0001-32 KINEA RENDIMENTOS IMOBILIARIOS FII RESPONSABILIDADE LIMITADA BRKNCRCTF000 2026-11-01 123886397
+28.757.546/0001-00 XP MALLS FII BRXPMLCTF000 2026-11-01 67863252
+37.295.919/0001-60 FII GUARDIAL LOGISTICA BRGARECTF001 2026-11-01 289186438
+97.521.225/0001-25 FII MAXI RENDA RL BRMXRFCTF008 2026-11-01 567206273

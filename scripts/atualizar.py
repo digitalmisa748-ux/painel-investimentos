@@ -1,10 +1,11 @@
 """Atualiza data/dados.json com cotações (Yahoo Finance) e juros/inflação (Banco Central)
-e os títulos do Tesouro Direto (Tesouro Nacional).
+e os títulos do Tesouro Direto (Tesouro Nacional),
+número de acionistas e valor patrimonial dos fundos (CVM).
 
 Só usa a biblioteca padrão. Se uma fonte falhar, o último valor bom é mantido
 com a data antiga, e a página mostra que aquele item está atrasado.
 """
-import csv, io, json, sys, time, urllib.parse, urllib.request
+import csv, io, json, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -29,6 +30,8 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
 ]
 BUSCA = {"IBOV": "Ibovespa hoje", "USD": "dólar hoje real", "BTC": "bitcoin", "ETH": "ethereum",
          "SPCX": "SpaceX ações", "TSLA": "Tesla ações", "NVDA": "Nvidia ações"}
+CNPJ = {"PETR4": "33.000.167/0001-01", "VALE3": "33.592.510/0001-54", "ITUB4": "60.872.504/0001-23",
+        "BBAS3": "00.000.000/0001-91", "WEGE3": "84.429.695/0001-11", "ABEV3": "07.526.557/0001-00"}
 TESOURO = [("Selic", 2029), ("Selic", 2031), ("Prefixado", 2029), ("Prefixado", 2032),
            ("IPCA+", 2029), ("IPCA+", 2035), ("IPCA+", 2045)]
 URL_TESOURO = ("https://www.tesourotransparente.gov.br/ckan/dataset/df56aa42-484a-4a59-8184-7676580c81e3/resource/"
@@ -310,6 +313,50 @@ def ler_tesouro(linhas, dados, hist, desde):
     dados["tesouro"] = {"data": max(t["data"] for t in titulos), "titulos": titulos}
 
 
+def zip_cvm(caminho, trecho):
+    """Linhas de um CSV dentro de um arquivo .zip da CVM. Lista vazia se o arquivo do ano ainda não existe."""
+    req = urllib.request.Request("https://dados.cvm.gov.br/dados/" + caminho, headers={"User-Agent": "Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=90) as r:
+            z = zipfile.ZipFile(io.BytesIO(r.read(60_000_000)))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return []
+        raise
+    nome = next(n for n in z.namelist() if trecho in n)
+    return list(csv.DictReader(io.TextIOWrapper(z.open(nome), "latin-1"), delimiter=";", quoting=csv.QUOTE_NONE))
+
+
+def cvm(dados):
+    """Acionistas de cada empresa (Formulário de Referência) e cotistas e valor patrimonial dos fundos (informe mensal)."""
+    hoje = datetime.now(BRT).date()
+    ant = dados.get("cvm", {})
+    if ant.get("lido") == hoje.isoformat():
+        return
+    novo = {"lido": hoje.isoformat(), "acionistas": dict(ant.get("acionistas", {})), "fundos": dict(ant.get("fundos", {}))}
+    for ano in (hoje.year - 1, hoje.year):
+        fre = {}
+        for l in zip_cvm(f"CIA_ABERTA/DOC/FRE/DADOS/fre_cia_aberta_{ano}.zip", f"distribuicao_capital_{ano}"):
+            if int(l["Versao"]) >= int(fre.get(l["CNPJ_Companhia"], {"Versao": 0})["Versao"]):
+                fre[l["CNPJ_Companhia"]] = l
+        for cod, cnpj in CNPJ.items():
+            n = sum(int(fre[cnpj][k] or 0) for k in ("Quantidade_Acionistas_PF", "Quantidade_Acionistas_PJ",
+                                                     "Quantidade_Acionistas_Investidores_Institucionais")) if cnpj in fre else 0
+            if n:
+                novo["acionistas"][cod] = {"n": n, "ano": ano}
+        cods = {c[:4]: c for c, _, tipo, _ in ATIVOS if tipo == "fii"}
+        base = f"FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_{ano}.zip"
+        quem = {l["CNPJ_Fundo_Classe"]: cods[l["Codigo_ISIN"][2:6]] for l in zip_cvm(base, "_geral_") if l["Codigo_ISIN"][2:6] in cods}
+        for l in sorted(zip_cvm(base, "_complemento_"), key=lambda l: (l["Data_Referencia"], int(l["Versao"]))) if quem else []:
+            cod = quem.get(l["CNPJ_Fundo_Classe"])
+            vp = float(l["Valor_Patrimonial_Cotas"] or 0) if cod else 0
+            if vp > 0:
+                novo["fundos"][cod] = {"ref": l["Data_Referencia"][:7], "vp": round(vp, 4), "cotistas": int(float(l["Total_Numero_Cotistas"] or 0)) or None}
+    if not novo["acionistas"] or not novo["fundos"]:
+        raise RuntimeError("dados da CVM vieram vazios")
+    dados["cvm"] = novo
+
+
 def main():
     dados = json.loads(ARQ.read_text("utf-8")) if ARQ.exists() else {}
     ativos, mercado = dados.setdefault("ativos", {}), dados.setdefault("mercado", {})
@@ -355,8 +402,9 @@ def main():
     tentar("IPCA", lambda: simples("ipca", 13522))
     tentar("CDI", lambda: mercado.__setitem__("cdi", cdi(hist)))
     tentar("Tesouro Direto", lambda: tesouro(dados, hist))
+    tentar("CVM", lambda: cvm(dados))
 
-    total = 2 * len(ATIVOS) + 5
+    total = 2 * len(ATIVOS) + 6
     if len(falhas) == total:
         sys.exit("Nenhuma fonte respondeu; dados anteriores mantidos.")
     dados["atualizado_em"] = datetime.now(BRT).isoformat(timespec="minutes")

@@ -25,7 +25,7 @@
   "papel": "Geradora e transmissora de energia",
   "vento": "Tem cerca de 2.547 MW de vento, perto de 23% da sua capacidade. Na Bahia ficam Umburanas, perto de Morro do Chapéu, e Serra do Assuruá, em Gentio do Ouro, que ficou pronta em dezembro de 2025.",
   "favor": "Não depende só do vento: também tem hidrelétricas, usinas solares e linhas de transmissão. A receita subiu 9,8% no 3º trimestre de 2026.",
-  "contra": "O lucro do trimestre caiu 3,7%, para R$ 711 milhões, com mais gasto com juros e com as usinas novas. A dívida líquida é de R$ 25,28 bilhões.",
+  "contra": "O lucro do trimestre caiu 3,7%, para R$ 711 milhões, com mais gasto com juros e com as usinas novas. A dívida líquida é de R$ 25,28 bilhões. Em 2026 também vendeu R$ 8,4 bilhões em ações novas, a R$ 30,50 cada.",
   "observar": "Os cortes, que tiraram 17% da geração eólica no 1º trimestre de 2026, a dívida e os dividendos.",
   "fontes": [
    [
@@ -39,6 +39,10 @@
    [
     "Cenário Energia, motivo da queda",
     "https://cenarioenergia.com.br/2026/11/11/engie-brasil-amplia-receita-e-ebitda-no-3t26-mas-lucro-ajustado-recua-21/"
+   ],
+   [
+    "Money Times, ações novas",
+    "https://www.moneytimes.com.br/engie-egie3-precifica-oferta-de-acoes-a-r-3050-e-levanta-r-84-bilhoes-entenda-fets/"
    ]
   ]
  },
@@ -92,7 +96,7 @@
   "papel": "Fábrica de pás para turbinas",
   "vento": "Não gera energia. Vende pás, então depende de alguém construir parques novos.",
   "favor": "A receita do 3º trimestre de 2026 subiu 50,3%, e o prejuízo diminuiu 38,1%.",
-  "contra": "É a mais arriscada da lista. Perdeu R$ 399 milhões de janeiro a setembro e pediu à Justiça, em novembro, para renegociar cerca de R$ 1,52 bilhão em dívidas.",
+  "contra": "É a mais arriscada da lista. Perdeu R$ 399 milhões de janeiro a setembro e pediu à Justiça, em novembro, para renegociar cerca de R$ 1,52 bilhão em dívidas. Quase não é negociada: cerca de R$ 35 mil por dia, então pode ser difícil vender.",
   "observar": "Se mais da metade dos credores aceita o acordo. Em novembro eram 42,18%. Sem isso, o caso pode virar recuperação judicial, mais grave para quem é sócio.",
   "fontes": [
    [

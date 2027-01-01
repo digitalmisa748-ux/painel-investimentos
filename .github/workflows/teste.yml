@@ -9,10 +9,7 @@ jobs:
       - run: |
           cd scripts; python3 -B -c "
           import atualizar as a, json
-          d={}
-          a.cvm(d); print(json.dumps(d,indent=1))
-          for l in a.zip_cvm('FII/DOC/INF_MENSAL/DADOS/inf_mensal_fii_2026.zip','_geral_'):
-              if l['Codigo_ISIN'][2:6] in('MXRF','XPML','HGLG','KNCR','GARE','BTLG') and l['Data_Referencia'][:7]>'2026-10': print(l['CNPJ_Fundo_Classe'],l['Nome_Fundo_Classe'],l['Codigo_ISIN'],l['Data_Referencia'],l['Quantidade_Cotas_Emitidas'])
-          " > ../t/r2.txt 2>&1 || true
+          print(json.dumps(a.focus()))
+          " > ../t/r3.txt 2>&1 || true
           cd ..; git config user.name Claude; git config user.email noreply@anthropic.com
           git add t; git commit -qm "teste [skip ci]"; git push -q

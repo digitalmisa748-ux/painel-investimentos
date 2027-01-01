@@ -28,6 +28,8 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
     ("VMM", "Viridis", "raras", "VMM.AX"), ("BRE", "Brazilian Rare Earths", "raras", "BRE.AX"),
     ("SGQ", "St George", "raras", "SGQ.AX"), ("ARA", "Aclara", "raras", "ARA.TO"),
     ("BYD", "BYD", "ev", "1211.HK"), ("YADEA", "Yadea", "ev", "1585.HK"), ("SGML", "Sigma Lithium", "ev", "SGML"),
+    ("AURE3", "Auren", "eolica", "AURE3.SA"), ("EGIE3", "Engie Brasil", "eolica", "EGIE3.SA"),
+    ("CPLE3", "Copel", "eolica", "CPLE3.SA"), ("CPFE3", "CPFL", "eolica", "CPFE3.SA"), ("AERI3", "Aeris", "eolica", "AERI3.SA"),
     ("MXRF11", "Maxi Renda", "fii", "MXRF11.SA"), ("XPML11", "XP Malls", "fii", "XPML11.SA"),
     ("HGLG11", "Pátria Log", "fii", "HGLG11.SA"), ("KNCR11", "Kinea Rendimentos", "fii", "KNCR11.SA"),
     ("GARE11", "Guardian Real Estate", "fii", "GARE11.SA"), ("BTLG11", "BTG Logística", "fii", "BTLG11.SA"),

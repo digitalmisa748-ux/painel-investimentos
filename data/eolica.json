@@ -1,0 +1,188 @@
+{
+ "data": "2027-01-01",
+ "AURE3": {
+  "papel": "Geradora: vento, água e sol",
+  "vento": "Tem 3.176 MW em parques eólicos, pouco mais de um terço da sua capacidade. Na Bahia, são dois: Alto Sertão II, em Guanambi, e Tucano.",
+  "favor": "É a que tem mais potência de vento entre as quatro geradoras desta lista. Voltou ao lucro no 3º trimestre de 2026: R$ 150,4 milhões, contra prejuízo de R$ 403,7 milhões um ano antes.",
+  "contra": "O lucro teve ajuda de R$ 357,1 milhões em compensação por cortes antigos, dinheiro que ainda não entrou no caixa. Os cortes tiraram 22,2% da geração eólica no trimestre. A dívida líquida é de R$ 18,66 bilhões.",
+  "observar": "Se a dívida continua caindo, quando a compensação é paga e o tamanho dos cortes.",
+  "fontes": [
+   [
+    "Auren, relatório de 2025",
+    "https://www.aurenenergia.com.br/wp-content/uploads/2026/04/Auren-Relatorio-Anual-2025_.pdf"
+   ],
+   [
+    "Gazeta Mercantil, 3º trimestre",
+    "https://gazetamercantil.com/auren-energia-aure3-lucro-terceiro-trimestre-2026"
+   ],
+   [
+    "Economic News Brasil, cortes",
+    "https://economicnewsbrasil.com.br/2026/11/11/cortes-de-energia-auren-lucro-2026/"
+   ]
+  ]
+ },
+ "EGIE3": {
+  "papel": "Geradora e transmissora de energia",
+  "vento": "Tem cerca de 2.547 MW de vento, perto de 23% da sua capacidade. Na Bahia ficam Umburanas, perto de Morro do Chapéu, e Serra do Assuruá, em Gentio do Ouro, que ficou pronta em dezembro de 2025.",
+  "favor": "Não depende só do vento: também tem hidrelétricas, usinas solares e linhas de transmissão. A receita subiu 9,8% no 3º trimestre de 2026.",
+  "contra": "O lucro do trimestre caiu 3,7%, para R$ 711 milhões, com mais gasto com juros e com as usinas novas. A dívida líquida é de R$ 25,28 bilhões.",
+  "observar": "Os cortes, que tiraram 17% da geração eólica no 1º trimestre de 2026, a dívida e os dividendos.",
+  "fontes": [
+   [
+    "Engie, apresentação de maio de 2026",
+    "https://acionista.com.br/wp-content/uploads/2026/05/ENGIE_BRASIL_ENERGIA_S.A.-Comunicado_ao_Mercado-Apresentacao_Institucional_atualizada_-_1T26_-08-05-2026.pdf"
+   ],
+   [
+    "Investidor10, 3º trimestre",
+    "https://investidor10.com.br/noticias/engie-brasil-egie3-lucra-r-711-milhoes-no-3t26-queda-de-3-7-123817/"
+   ],
+   [
+    "Cenário Energia, motivo da queda",
+    "https://cenarioenergia.com.br/2026/11/11/engie-brasil-amplia-receita-e-ebitda-no-3t26-mas-lucro-ajustado-recua-21/"
+   ]
+  ]
+ },
+ "CPLE3": {
+  "papel": "Energia do Paraná: geração, transmissão e distribuição",
+  "vento": "Tem cerca de 1.300 MW de vento, com parques no Rio Grande do Norte. Não achei parque dela na Bahia.",
+  "favor": "O vento é só uma parte do negócio. O lucro do 3º trimestre de 2026 subiu 79,7%, para R$ 688,4 milhões.",
+  "contra": "Os cortes tiraram 42,3% da geração eólica no trimestre, contra 34,1% um ano antes.",
+  "observar": "A empresa decidiu não fazer parques eólicos novos enquanto os cortes continuarem. Veja os resultados das hidrelétricas e da distribuição de luz.",
+  "fontes": [
+   [
+    "Suno, cortes e decisão",
+    "https://www.suno.com.br/noticias/copel-cple3-cortes-geracao-energia/"
+   ],
+   [
+    "CNN Brasil, lucro",
+    "https://www.cnnbrasil.com.br/infra/lucro-da-copel-cresce-797-no-3o-trimestre-para-r-6884-milhoes/"
+   ],
+   [
+    "Movimento Econômico, parques no RN",
+    "https://movimentoeconomico.com.br/estados/rio-grande-do-norte/2022/10/08/complexos-eolicos-no-rio-grande-do-norte-sao-vendidos-por-r-18-bi-a-copel/"
+   ]
+  ]
+ },
+ "CPFE3": {
+  "papel": "Distribuição de luz e geração",
+  "vento": "Tem cerca de 1.400 MW em 49 parques eólicos, em três estados. Não achei parque dela na Bahia.",
+  "favor": "Boa parte do negócio é levar luz até as casas e empresas, que não depende do vento. Lucrou R$ 1,29 bilhão no 3º trimestre de 2026.",
+  "contra": "Foi a que mais perdeu com cortes entre as que têm o número do 3º trimestre aqui: 47,7% do que os parques poderiam gerar. O lucro caiu 6,4%, principalmente por um efeito contábil.",
+  "observar": "O acordo para compensar cortes antigos, aprovado pelo conselho em 17/12/2026. O valor ainda não foi divulgado nas notícias que li.",
+  "fontes": [
+   [
+    "CPFL, parques",
+    "https://www.grupocpfl.com.br/unidades-de-negocios/geramos-energia-limpa"
+   ],
+   [
+    "Cenário Energia, 3º trimestre",
+    "https://cenarioenergia.com.br/2026/11/13/cpfl-energia-registra-lucro-de-r-129-bilhao-no-3t26-com-impacto-contabil-da-renovacao-de-concessoes/"
+   ],
+   [
+    "InfoMoney, lucro",
+    "https://www.infomoney.com.br/mercados/cpfl-cpfe3-resultados-terceiro-trimestre-2026/"
+   ],
+   [
+    "Cenário Energia, acordo",
+    "https://cenarioenergia.com.br/2026/12/18/cpfl-avanca-em-acordo-para-ressarcimento-de-curtailment-em-parques-eolicos/"
+   ]
+  ]
+ },
+ "AERI3": {
+  "papel": "Fábrica de pás para turbinas",
+  "vento": "Não gera energia. Vende pás, então depende de alguém construir parques novos.",
+  "favor": "A receita do 3º trimestre de 2026 subiu 50,3%, e o prejuízo diminuiu 38,1%.",
+  "contra": "É a mais arriscada da lista. Perdeu R$ 399 milhões de janeiro a setembro e pediu à Justiça, em novembro, para renegociar cerca de R$ 1,52 bilhão em dívidas.",
+  "observar": "Se mais da metade dos credores aceita o acordo. Em novembro eram 42,18%. Sem isso, o caso pode virar recuperação judicial, mais grave para quem é sócio.",
+  "fontes": [
+   [
+    "InfoMoney, 3º trimestre",
+    "https://www.infomoney.com.br/mercados/aeris-energy-aeri3-resultados-terceiro-trimestre-2026/"
+   ],
+   [
+    "Rico aos Poucos, pedido na Justiça",
+    "https://ricoaospoucos.com.br/artigos/aeri3-tem-recuperacao-extrajudicial-aceita-e-120-dias-nov-2026"
+   ]
+  ]
+ },
+ "regiao": [
+  {
+   "parque": "Diana, 1ª fase (em obra, para 2027)",
+   "cidades": "Jacobina, Várzea Nova e Morro do Chapéu",
+   "mw": 142.5,
+   "dono": "EDF, da França",
+   "bolsa": "Não. A energia foi vendida a empresas da Vale",
+   "fonte": [
+    "EDF",
+    "https://brazil.edf-powersolutions.com/2026/08/05/edf-power-solutions-fecha-ppa-para-parque-eolico-na-bahia/"
+   ]
+  },
+  {
+   "parque": "Babilônia Centro",
+   "cidades": "Morro do Chapéu e Várzea Nova",
+   "mw": 553.5,
+   "dono": "Casa dos Ventos e ArcelorMittal",
+   "bolsa": "Não",
+   "fonte": [
+    "Agência Brasil",
+    "https://agenciabrasil.ebc.com.br/economia/noticia/2024-01/complexo-eolico-na-bahia-vai-abastecer-137-milhao-de-domicilios"
+   ]
+  },
+  {
+   "parque": "Morro do Chapéu Sul I e II",
+   "cidades": "Morro do Chapéu e Cafarnaum",
+   "mw": 525,
+   "dono": "Enel, da Itália",
+   "bolsa": "Não",
+   "fonte": [
+    "Enel",
+    "https://www.enel.com.br/pt-saopaulo/midia/news/d202111-parque-eolico-morro-chapeu-sul-inicia-operacao.html"
+   ]
+  },
+  {
+   "parque": "Aroeira",
+   "cidades": "Umburanas, Morro do Chapéu e Ourolândia",
+   "mw": 348,
+   "dono": "Enel, da Itália",
+   "bolsa": "Não",
+   "fonte": [
+    "Movimento Econômico",
+    "https://movimentoeconomico.com.br/economia/energia/2024/04/09/enel-eolicas/"
+   ]
+  },
+  {
+   "parque": "Umburanas, 1ª fase",
+   "cidades": "Umburanas e Sento Sé",
+   "mw": 360,
+   "dono": "Engie Brasil",
+   "bolsa": "Sim, EGIE3",
+   "fonte": [
+    "Engie, Umburanas",
+    "https://www.engie.com.br/en/usinas/umburanas-wind-complex/"
+   ]
+  },
+  {
+   "parque": "Serra do Assuruá",
+   "cidades": "Gentio do Ouro",
+   "mw": 846,
+   "dono": "Engie Brasil",
+   "bolsa": "Sim, EGIE3",
+   "fonte": [
+    "Engie, Serra do Assuruá",
+    "https://www.engie.com.br/usinas/conjunto-eolico-serra-do-assurua/"
+   ]
+  },
+  {
+   "parque": "Folha Larga Norte",
+   "cidades": "Campo Formoso",
+   "mw": 344.4,
+   "dono": "EDF, da França",
+   "bolsa": "Não",
+   "fonte": [
+    "EDF, projetos",
+    "https://brazil.edf-powersolutions.com/en/our-projects/wind-projects/"
+   ]
+  }
+ ],
+ "nota": "Enel, ArcelorMittal e TotalEnergies, que tem 49% da Casa dos Ventos, são negociadas em bolsas de fora. Nelas, estes parques pesam muito pouco no resultado."
+}

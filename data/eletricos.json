@@ -1,0 +1,50 @@
+{
+ "data": "2027-01-01",
+ "BYD": {
+  "bolsa": "Hong Kong", "codigo": "1211", "faz": "Carros", "papel": "Carros elétricos e híbridos, e baterias",
+  "brasil": "Tem fábrica em Camaçari, na Bahia, que chegou a 160 mil carros produzidos em dezembro de 2026. De janeiro a outubro, emplacou 193.227 veículos no país.",
+  "favor": "Vendeu 4,6 milhões de veículos em 2026, contando os híbridos. As vendas fora da China cresceram 76,5%, e o lucro do 3º trimestre subiu 28%.",
+  "contra": "O total vendido em 2026 ficou igual ao de 2025, e o lucro dos nove primeiros meses caiu 4,2%. Os estoques cresceram 60% desde dezembro de 2025.",
+  "observar": "O imposto de 35% sobre kits de carros desmontados, que passou a valer no Brasil em 01/01/2027, as vendas na China e o tamanho dos estoques.",
+  "fontes": [
+   ["CnEVPost, vendas de 2026", "https://cnevpost.com/2027/01/01/byd-sales-dec-2026/"],
+   ["GoodCarBadCar, 3º trimestre", "https://www.goodcarbadcar.net/byd-q3-2026-earnings-inventory-exports/"],
+   ["Auto+ TV, Camaçari", "https://www.automaistv.com.br/destaque/byd-camacari-160-mil-carros-10-mil-funcionarios/"],
+   ["Quenty, imposto dos kits", "https://quenty.com.br/resumo/31-dezembro-2026/kits-importados-para-eletricos-montados-no-brasil-terao-tarifa-de-35-em-2027"]
+  ]
+ },
+ "TSLA": {
+  "bolsa": "Estados Unidos (Nasdaq)", "codigo": "TSLA", "faz": "Carros", "papel": "Carros elétricos e baterias"
+ },
+ "YADEA": {
+  "bolsa": "Hong Kong", "codigo": "1585", "faz": "Motos", "papel": "Motos, scooters e bicicletas elétricas",
+  "brasil": "Anunciou em abril de 2025 a produção de motos em Manaus, em parceria com a Jabil. Ainda é pequena aqui: 12 motos emplacadas em novembro de 2026.",
+  "favor": "Vendeu 6,2 milhões de veículos elétricos de duas rodas de janeiro a novembro de 2026, 44% mais que um ano antes, segundo o site MotorCyclesData.",
+  "contra": "Vender mais não trouxe mais lucro: no 1º semestre de 2026, o lucro caiu 27% e a receita, 5%. As bicicletas elétricas venderam menos, com a troca das regras na China.",
+  "observar": "Se o lucro se recupera no 2º semestre, a adaptação às novas regras chinesas e as vendas no Vietnã e em outros países.",
+  "fontes": [
+   ["MotorCyclesData, vendas", "https://www.motorcyclesdata.com/2026/09/03/yadea/"],
+   ["BigGo Finance, 1º semestre", "https://finance.biggo.com/news/6bda708a-fbc8-4fb7-bd49-9f8221632198"],
+   ["Motoo, produção em Manaus", "https://www.motoo.com.br/lider-global-de-motos-eletricas-yadea-comeca-a-produzir-no-brasil/"],
+   ["Click Petróleo e Gás, motos no Brasil", "https://clickpetroleoegas.com.br/motos-eletricas-quase-dobram-os-emplacamentos-em-2026-com-a-vmoto-dona-de-60-do-mercado-mas-novembro-cai-58-sobre-outubro-mhbb01"]
+  ]
+ },
+ "WEGE3": {
+  "bolsa": "Brasil (B3)", "codigo": "WEGE3", "faz": "Carregadores", "papel": "Motores e carregadores",
+  "brasil": "Vende carregadores para redes de recarga e equipamentos para ônibus elétricos. É só uma parte da empresa, que vive principalmente de motores industriais e energia. Não achei quanto da receita vem de veículos.",
+  "fontes": [["InvestNews, recarga (outubro de 2025)", "https://investnews.com.br/negocios/weg-recarga-veiculos-eletricos/"]]
+ },
+ "SGML": {
+  "bolsa": "Estados Unidos (Nasdaq)", "codigo": "SGML", "faz": "Lítio", "papel": "Lítio, usado nas baterias",
+  "brasil": "A mina fica em Araçuaí e Itinga, em Minas Gerais. Na B3 existe o BDR S2GM34, um recibo da ação negociado em reais.",
+  "favor": "Já produz e vende: a receita de janeiro a setembro de 2026 foi de US$ 115,4 milhões, 20% maior que um ano antes. O preço médio do lítio em 2026 foi cerca do dobro do de 2025.",
+  "contra": "As paradas na mina derrubaram a produção do 3º trimestre, que fechou com prejuízo de US$ 25,9 milhões. Em dezembro, a Justiça mandou depositar R$ 48,5 milhões em uma ação sobre poeira, ruído e vibração. A empresa recorre.",
+  "observar": "O Ministério Público Federal pediu em dezembro a suspensão de todas as licenças até a consulta ao Quilombo do Baú. O tribunal ainda vai julgar. Veja também o preço do lítio.",
+  "fontes": [
+   ["Moon BH, resultado e processos", "https://moonbh.com.br/capital-m/2026/12/10/sigma-lithium-lg-acordo-litio-minas-gerais-expansao/"],
+   ["Brasil de Fato, licenças", "https://www.brasildefato.com.br/2026/12/17/mpf-pede-paralisacao-da-extracao-de-litio-no-jequitinhonha-mg-ate-consulta-ao-quilombo-do-bau/"],
+   ["O Brasilianista, depósito", "https://obrasilianista.com.br/2026/12/15/justica/mp-nao-apoia-operacao-parcial-sigma"],
+   ["El Fondo, preço do lítio", "https://www.el-fondo.com/en/news/lithium-average-price-doubles-in-2026-to-18211-per-ton"]
+  ]
+ }
+}

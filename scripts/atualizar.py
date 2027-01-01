@@ -17,8 +17,8 @@ INTRA = ARQ.with_name("intradia.json")
 HIST = ARQ.with_name("historico.json")
 NOTI = ARQ.with_name("noticias.json")
 BRT = timezone(timedelta(hours=-3))
-SYDNEY = ZoneInfo("Australia/Sydney")
-MOEDA = {".AX": "AUD", ".TO": "CAD"}  # bolsas da Austrália e do Canadá
+FUSO = {".AX": ZoneInfo("Australia/Sydney"), ".HK": ZoneInfo("Asia/Hong_Kong")}  # bolsas que funcionam na madrugada do Brasil
+MOEDA = {".AX": "AUD", ".TO": "CAD", ".HK": "HKD"}  # bolsas da Austrália, do Canadá e de Hong Kong
 
 ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
     ("PETR4", "Petrobras", "acao", "PETR4.SA"), ("VALE3", "Vale", "acao", "VALE3.SA"),
@@ -27,16 +27,19 @@ ATIVOS = [  # (código, nome, tipo, símbolo no Yahoo)
     ("SPCX", "SpaceX", "eua", "SPCX"), ("TSLA", "Tesla", "eua", "TSLA"), ("NVDA", "Nvidia", "eua", "NVDA"),
     ("VMM", "Viridis", "raras", "VMM.AX"), ("BRE", "Brazilian Rare Earths", "raras", "BRE.AX"),
     ("SGQ", "St George", "raras", "SGQ.AX"), ("ARA", "Aclara", "raras", "ARA.TO"),
+    ("BYD", "BYD", "ev", "1211.HK"), ("YADEA", "Yadea", "ev", "1585.HK"), ("SGML", "Sigma Lithium", "ev", "SGML"),
     ("MXRF11", "Maxi Renda", "fii", "MXRF11.SA"), ("XPML11", "XP Malls", "fii", "XPML11.SA"),
     ("HGLG11", "Pátria Log", "fii", "HGLG11.SA"), ("KNCR11", "Kinea Rendimentos", "fii", "KNCR11.SA"),
     ("GARE11", "Guardian Real Estate", "fii", "GARE11.SA"), ("BTLG11", "BTG Logística", "fii", "BTLG11.SA"),
     ("BTC", "Bitcoin", "cripto", "BTC-USD"), ("ETH", "Ethereum", "cripto", "ETH-USD"),
     ("IBOV", "Ibovespa", "indice", "^BVSP"), ("USD", "Dólar", "indice", "BRL=X"),
     ("AUD", "Dólar australiano", "cambio", "AUDBRL=X"), ("CAD", "Dólar canadense", "cambio", "CADBRL=X"),
+    ("HKD", "Dólar de Hong Kong", "cambio", "HKDBRL=X"),
 ]
 BUSCA = {"IBOV": "Ibovespa hoje", "USD": "dólar hoje real", "BTC": "bitcoin", "ETH": "ethereum",
          "SPCX": "SpaceX ações", "TSLA": "Tesla ações", "NVDA": "Nvidia ações",
-         "VMM": "Viridis terras raras", "BRE": '"Brazilian Rare Earths"', "SGQ": '"St George Mining"', "ARA": "Aclara terras raras"}
+         "VMM": "Viridis terras raras", "BRE": '"Brazilian Rare Earths"', "SGQ": '"St George Mining"', "ARA": "Aclara terras raras",
+         "BYD": "BYD ações", "YADEA": "Yadea", "SGML": "Sigma Lithium"}
 CNPJ = {"PETR4": "33.000.167/0001-01", "VALE3": "33.592.510/0001-54", "ITUB4": "60.872.504/0001-23",
         "BBAS3": "00.000.000/0001-91", "WEGE3": "84.429.695/0001-11", "ABEV3": "07.526.557/0001-00"}
 TESOURO = [("Selic", 2029), ("Selic", 2031), ("Prefixado", 2029), ("Prefixado", 2032),
@@ -91,7 +94,7 @@ def volume(h, neg, simbolo):
     if simbolo.startswith("^") or simbolo.endswith("=X"):
         return None
     agora = datetime.now(fuso_de(simbolo))
-    limite = agora.date() if tem_pregao(simbolo) and agora.hour >= (18 if simbolo.endswith((".SA", ".AX")) else 19) else agora.date() - timedelta(days=1)
+    limite = agora.date() if tem_pregao(simbolo) and agora.hour >= (18 if simbolo.endswith((".SA", ".AX", ".HK")) else 19) else agora.date() - timedelta(days=1)
     # em ações e fundos a fonte dá a quantidade de papéis; em cripto, já dá o valor em dólar
     v = [(d, neg[d] * (c if tem_pregao(simbolo) else 1)) for d, c, _ in h if neg.get(d) and d <= limite]
     if len(v) < 22:
@@ -135,12 +138,12 @@ def ajustar(h, prov, nome=""):
 
 
 def fuso_de(simbolo):
-    """A bolsa da Austrália funciona na madrugada do Brasil: usa a hora de lá para não partir o pregão em dois dias."""
-    return SYDNEY if simbolo.endswith(".AX") else BRT
+    """Austrália e Hong Kong funcionam na madrugada do Brasil: usa a hora de lá para não partir o pregão em dois dias."""
+    return FUSO.get(simbolo[-3:], BRT)
 
 
 def pontos(simbolo):
-    """Preços a cada 5 minutos dos últimos 5 dias, no horário de Brasília (o de Sydney nas ações da Austrália)."""
+    """Preços a cada 5 minutos dos últimos 5 dias, no horário de Brasília (o local nas ações da Austrália e de Hong Kong)."""
     q = urllib.parse.urlencode({"range": "5d", "interval": "5m"})
     r = baixar(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(simbolo)}?{q}")["chart"]["result"][0]
     pts = [(datetime.fromtimestamp(t, fuso_de(simbolo)), c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]

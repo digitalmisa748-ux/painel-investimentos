@@ -1,5 +1,5 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "BYD": {
   "bolsa": "Hong Kong", "codigo": "1211", "faz": "Carros", "papel": "Carros elétricos e híbridos, e baterias",
   "brasil": "Tem fábrica em Camaçari, na Bahia, que chegou a 160 mil carros produzidos em dezembro de 2026. De janeiro a outubro, emplacou 193.227 veículos no país.",
@@ -22,11 +22,11 @@
   "bolsa": "Hong Kong", "codigo": "1585", "faz": "Motos", "papel": "Motos, scooters e bicicletas elétricas",
   "brasil": "Anunciou em abril de 2025 a produção de motos em Manaus, em parceria com a Jabil. Ainda é pequena aqui: 12 motos emplacadas em novembro de 2026.",
   "favor": "Vendeu 6,2 milhões de veículos elétricos de duas rodas de janeiro a novembro de 2026, 44% mais que um ano antes, segundo o site MotorCyclesData.",
-  "contra": "Vender mais não trouxe mais lucro: no 1º semestre de 2026, o lucro caiu 27% e a receita, 5%. As bicicletas elétricas venderam menos, com a troca das regras na China.",
-  "observar": "Se o lucro se recupera no 2º semestre, a adaptação às novas regras chinesas e as vendas no Vietnã e em outros países.",
+  "contra": "Vender mais não trouxe mais lucro. Em 29/12, a empresa avisou que o lucro de 2026 deve ficar entre 1,4 e 1,6 bilhão de yuans, cerca de metade dos 2,9 bilhões de 2025. Segundo ela, as novas regras de certificação das bicicletas elétricas na China atrapalharam a produção do 4º trimestre.",
+  "observar": "O balanço completo de 2026, a adaptação às novas regras chinesas e as vendas no Vietnã e em outros países.",
   "fontes": [
    ["MotorCyclesData, vendas", "https://www.motorcyclesdata.com/2026/09/03/yadea/"],
-   ["BigGo Finance, 1º semestre", "https://finance.biggo.com/news/6bda708a-fbc8-4fb7-bd49-9f8221632198"],
+   ["Longbridge, aviso de lucro menor", "https://longbridge.com/en/news/309936990"],
    ["Motoo, produção em Manaus", "https://www.motoo.com.br/lider-global-de-motos-eletricas-yadea-comeca-a-produzir-no-brasil/"],
    ["Click Petróleo e Gás, motos no Brasil", "https://clickpetroleoegas.com.br/motos-eletricas-quase-dobram-os-emplacamentos-em-2026-com-a-vmoto-dona-de-60-do-mercado-mas-novembro-cai-58-sobre-outubro-mhbb01"]
   ]
@@ -39,10 +39,11 @@
  "SGML": {
   "bolsa": "Estados Unidos (Nasdaq)", "codigo": "SGML", "faz": "Lítio", "papel": "Lítio, usado nas baterias",
   "brasil": "A mina fica em Araçuaí e Itinga, em Minas Gerais. Na B3 existe o BDR S2GM34, um recibo da ação negociado em reais.",
-  "favor": "Já produz e vende: a receita de janeiro a setembro de 2026 foi de US$ 115,4 milhões, 20% maior que um ano antes. O preço médio do lítio em 2026 foi cerca do dobro do de 2025.",
-  "contra": "As paradas na mina derrubaram a produção do 3º trimestre, que fechou com prejuízo de US$ 25,9 milhões. Em dezembro, a Justiça mandou depositar R$ 48,5 milhões em uma ação sobre poeira, ruído e vibração. A empresa recorre.",
+  "favor": "Já produz e vende: a receita de janeiro a setembro de 2026 foi de US$ 110,6 milhões, 19% maior que um ano antes. O preço médio do lítio em 2026 foi cerca do dobro do de 2025.",
+  "contra": "As paradas na mina derrubaram a produção do 3º trimestre, que fechou com prejuízo de US$ 25,9 milhões. As contas de curto prazo passavam o dinheiro e os valores a receber em US$ 218,6 milhões em setembro; o balanço diz que isso pode gerar dúvida sobre a continuidade da empresa, mas a direção se diz confortável. Em dezembro, a Justiça mandou depositar R$ 48,5 milhões em uma ação sobre poeira, ruído e vibração. A empresa recorre.",
   "observar": "O Ministério Público Federal pediu em dezembro a suspensão de todas as licenças até a consulta ao Quilombo do Baú. O tribunal ainda vai julgar. Veja também o preço do lítio.",
   "fontes": [
+   ["Sigma, balanço do 3º trimestre", "https://www.sec.gov/Archives/edgar/data/0001848309/000129281426005298/ex99-2.htm"],
    ["Moon BH, resultado e processos", "https://moonbh.com.br/capital-m/2026/12/10/sigma-lithium-lg-acordo-litio-minas-gerais-expansao/"],
    ["Brasil de Fato, licenças", "https://www.brasildefato.com.br/2026/12/17/mpf-pede-paralisacao-da-extracao-de-litio-no-jequitinhonha-mg-ate-consulta-ao-quilombo-do-bau/"],
    ["O Brasilianista, depósito", "https://obrasilianista.com.br/2026/12/15/justica/mp-nao-apoia-operacao-parcial-sigma"],

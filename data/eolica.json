@@ -1,11 +1,11 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "AURE3": {
   "papel": "Geradora: vento, água e sol",
   "vento": "Tem 3.176 MW em parques eólicos, pouco mais de um terço da sua capacidade. Na Bahia, são dois: Alto Sertão II, em Guanambi, e Tucano.",
   "favor": "É a que tem mais potência de vento entre as quatro geradoras desta lista. Voltou ao lucro no 3º trimestre de 2026: R$ 150,4 milhões, contra prejuízo de R$ 403,7 milhões um ano antes.",
   "contra": "O lucro teve ajuda de R$ 357,1 milhões em compensação por cortes antigos, dinheiro que ainda não entrou no caixa. Os cortes tiraram 22,2% da geração eólica no trimestre. A dívida líquida é de R$ 18,66 bilhões.",
-  "observar": "Se a dívida continua caindo, quando a compensação é paga e o tamanho dos cortes.",
+  "observar": "Se a dívida continua caindo, o tamanho dos cortes e o pagamento da compensação, que a empresa espera receber em 2027.",
   "fontes": [
    [
     "Auren, relatório de 2025",
@@ -18,6 +18,10 @@
    [
     "Economic News Brasil, cortes",
     "https://economicnewsbrasil.com.br/2026/11/11/cortes-de-energia-auren-lucro-2026/"
+   ],
+   [
+    "Click Petróleo e Gás, prazo da compensação",
+    "https://clickpetroleoegas.com.br/auren-contabiliza-r-357-milhoes-por-cortes-de-energia-enfrenta-restricoes-de-319-na-geracao-solar-e-avalia-usar-baterias-enquanto-espera-receber-compensacao-em-2027-nmb91/"
    ]
   ]
  },

@@ -1,9 +1,9 @@
 {
- "data": "2026-12-30",
+ "data": "2027-01-02",
  "SPCX": {
   "bdr": "SPCX34",
   "favor": "Receita do 3º trimestre 161% maior que um ano antes. Foi o primeiro trimestre com lucro no ano, US$ 4,4 bilhões, puxado pela Starlink.",
-  "contra": "Está na bolsa só desde 12 de junho de 2026, então há pouco histórico. Somando os nove primeiros meses, ainda teve prejuízo, e gasta muito com inteligência artificial e foguetes.",
+  "contra": "Está na bolsa só desde 12 de junho de 2026, então há pouco histórico. Somando os nove primeiros meses, ainda teve prejuízo, e gasta muito com inteligência artificial e foguetes. Em 30/12, o New York Times noticiou que engenheiros da empresa usaram sem permissão a inteligência artificial da concorrente Anthropic para treinar o Grok; Elon Musk contesta a reportagem.",
   "observar": "Se o lucro se repete, os gastos com data centers e a possível união com a Tesla. Elon Musk controla cerca de 82% dos votos."
  },
  "TSLA": {
@@ -15,7 +15,7 @@
  "NVDA": {
   "bdr": "NVDC34",
   "favor": "Receita e lucro do 3º trimestre mais que dobraram em um ano, com a venda de chips para inteligência artificial.",
-  "contra": "Mais de 90% da receita vem de data centers, e ela sente se os gastos com inteligência artificial caírem. Em novembro, o presidente Jensen Huang deixou o cargo e voltou dias depois. Em dezembro, a S&P cortou a nota de crédito da empresa por falhas de controle interno.",
-  "observar": "Gastos das grandes empresas com inteligência artificial, concorrência nos chips, investigações sobre a empresa e regras de venda para a China."
+  "contra": "Mais de 90% da receita vem de data centers, e ela sente se os gastos com inteligência artificial caírem. O presidente Jensen Huang deixou o cargo em novembro e voltou dias depois, e em dezembro a S&P cortou a nota de crédito por preocupação com o comando da empresa. Em 28/12, Singapura acusou na Justiça a Megaspeed, compradora de chips da Nvidia, de repasse ilegal; a Nvidia foi chamada como testemunha nos Estados Unidos e diz que coopera.",
+  "observar": "Gastos das grandes empresas com inteligência artificial, concorrência nos chips, investigações sobre desvio de chips e regras de venda para a China."
  }
 }

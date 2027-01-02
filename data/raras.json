@@ -1,5 +1,5 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "VMM": {
   "bolsa": "Austrália (ASX)", "codigo": "VMM", "projeto": "Colossus", "local": "Poços de Caldas, MG",
   "etapa": "Projeto estudado, esperando a licença para construir",
@@ -43,10 +43,11 @@
   "etapa": "Projeto estudado, esperando a primeira licença ambiental",
   "previsao": "Começar a produzir em 2029",
   "favor": "Concluiu em 2026 o estudo que mostra se a mina vale a pena. O projeto é forte em disprósio e térbio, usados em ímãs que aguentam calor. Uma agência do governo dos Estados Unidos prometeu até US$ 5 milhões para desenvolver o projeto.",
-  "contra": "Ainda não produz, e o investimento previsto é de R$ 4,17 bilhões, que ainda precisa ser levantado. O órgão ambiental de Goiás aplicou cinco autos de infração, que somam R$ 466.750. A empresa nega as irregularidades e contesta três deles.",
+  "contra": "Ainda não produz, e o investimento previsto é de R$ 4,17 bilhões, que ainda precisa ser levantado. Em 30/12, a empresa adiou para 2029 seus projetos nos Estados Unidos e no Chile enquanto busca dinheiro para as obras; a data do Carina não mudou. O órgão ambiental de Goiás aplicou cinco autos de infração, que somam R$ 466.750. A empresa nega as irregularidades e contesta três deles.",
   "observar": "A audiência pública de 27/01/2027, a licença prévia, esperada para o primeiro semestre, e o financiamento.",
   "fontes": [
    ["Carta da empresa aos acionistas, no Yahoo Finance", "https://finance.yahoo.com/markets/stocks/articles/letter-shareholders-120000086.html"],
+   ["Mining.com.au, adiamento nos Estados Unidos e no Chile", "https://mining.com.au/aclara-delays-us-chile-rare-earths-projects-to-2029/"],
    ["Jornal Opção, multas e investimento", "https://www.jornalopcao.com.br/meio-ambiente/aclara-mantem-prazo-do-projeto-de-r-4-17-bi-de-terras-raras-apos-autuacao-semad-aponta-omissoes-sobre-quilombola-negociacoes-de-terras-e-impactos-ambientais-906023/"]
   ]
  }

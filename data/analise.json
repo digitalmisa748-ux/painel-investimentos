@@ -1,19 +1,19 @@
 {
- "data": "2026-12-27",
+ "data": "2027-01-02",
  "acoes": {
   "PETR4": {
-   "pl": 4.81,
-   "pvp": 1.27,
+   "pl": 4.89,
+   "pvp": 1.3,
    "roe": 26.5,
-   "dy": 11.16,
+   "dy": 10.96,
    "lucro_tri": 21.5,
    "favor": "Produção recorde e lucro do 3º trimestre 21,5% maior que um ano antes. Preço baixo em relação ao lucro de 2025.",
    "contra": "Depende do petróleo e de decisões do governo, que controla a empresa. Caiu bastante desde a máxima de outubro e o lucro recuou 24,2% frente ao 2º trimestre.",
-   "observar": "Preço do petróleo Brent, política de dividendos e troca de comando no governo."
+   "observar": "Preço do petróleo Brent, política de dividendos e o novo mandato do governo. Segundo a imprensa, Magda Chambriard deve continuar na presidência da empresa."
   },
   "ABEV3": {
-   "pl": 15.1,
-   "pvp": 2.72,
+   "pl": 15.14,
+   "pvp": 2.73,
    "roe": 18.0,
    "dy": 3.14,
    "lucro_tri": -10.2,
@@ -22,18 +22,18 @@
    "observar": "Volume de cerveja vendido, custos e a recompra de ações."
   },
   "ITUB4": {
-   "pl": 9.69,
-   "pvp": 2.06,
+   "pl": 9.75,
+   "pvp": 2.08,
    "roe": 21.3,
-   "dy": 1.95,
+   "dy": 1.9,
    "lucro_tri": 6.2,
    "favor": "Lucro recorde no 3º trimestre, retorno de 23,6% sobre o patrimônio e calotes em 2%, abaixo dos concorrentes.",
    "contra": "Está perto da mínima do ano e em tendência de baixa. O lucro vem crescendo mais devagar.",
    "observar": "Inadimplência, provisões para calotes e juros."
   },
   "WEGE3": {
-   "pl": 30.99,
-   "pvp": 11.32,
+   "pl": 31.1,
+   "pvp": 11.36,
    "roe": 36.5,
    "dy": 0.7,
    "lucro_tri": 0.9,
@@ -42,24 +42,24 @@
    "observar": "Margens, tarifas dos Estados Unidos e dólar."
   },
   "VALE3": {
-   "pl": 17.01,
-   "pvp": 1.06,
+   "pl": 16.69,
+   "pvp": 1.04,
    "roe": 6.3,
-   "dy": 3.19,
+   "dy": 3.25,
    "lucro_tri": -53.0,
    "favor": "Negociada perto do valor patrimonial. O resultado de cobre e metais básicos cresce.",
-   "contra": "Lucro do 3º trimestre 53% menor, com minério mais barato e frete mais caro. Está quase na mínima do ano.",
-   "observar": "Preço do minério de ferro e demanda da China."
+   "contra": "Lucro do 3º trimestre 53% menor, com minério mais barato e frete mais caro. A ação fechou 2026 no menor preço em 12 meses.",
+   "observar": "Preço do minério de ferro, custo do frete e demanda da China."
   },
   "BBAS3": {
-   "pl": 6.02,
-   "pvp": 0.52,
+   "pl": 6.18,
+   "pvp": 0.54,
    "roe": 8.7,
-   "dy": 3.28,
+   "dy": 3.2,
    "lucro_tri": -66.5,
    "favor": "Vale cerca de metade do patrimônio na bolsa. Pode se recuperar se os calotes diminuírem.",
    "contra": "Lucro do 3º trimestre caiu 66,5%, calotes em 6,1% e fatia do lucro paga em dividendos reduzida. Barata pode continuar barata.",
-   "observar": "Inadimplência do agronegócio, novas provisões e mudança no comando do banco."
+   "observar": "Inadimplência do agronegócio, novas provisões e a troca de presidente. Rossano Maranhão foi indicado em 29/12, mas a posse ainda depende da aprovação interna do banco."
   }
  },
  "fiis": {
@@ -67,37 +67,37 @@
    "investe": "Títulos de crédito imobiliário",
    "cotistas": 1636540,
    "indicacoes": 3,
-   "renda": 12.31
+   "renda": 13.33
   },
   "XPML11": {
    "investe": "Shoppings",
    "cotistas": 795552,
    "indicacoes": 4,
-   "renda": null
+   "renda": 11.84
   },
   "HGLG11": {
    "investe": "Galpões logísticos",
    "cotistas": 631025,
    "indicacoes": null,
-   "renda": 7.97
+   "renda": 9.14
   },
   "KNCR11": {
    "investe": "Títulos de crédito imobiliário",
    "cotistas": 603529,
    "indicacoes": 7,
-   "renda": 13.7
+   "renda": 12.96
   },
   "GARE11": {
    "investe": "Misto",
    "cotistas": 572723,
    "indicacoes": 3,
-   "renda": null
+   "renda": 12.33
   },
   "BTLG11": {
    "investe": "Galpões logísticos",
    "cotistas": 552780,
    "indicacoes": 4,
-   "renda": 8.89
+   "renda": 9.88
   }
  }
 }
